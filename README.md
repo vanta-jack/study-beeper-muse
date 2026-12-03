@@ -1,11 +1,18 @@
 # study-beeper-muse
 
-Reverse-engineering study of how Beeper's `muse` bridge connects to Muse (muse.ai), with the goal
-of porting the same connection to Telegram — one Telegram forum topic per Muse side chat.
+An architectural exploration and reverse-engineering study of how Beeper's `muse` bridge connects
+to Muse (muse.ai): what kind of client it is, how it authenticates, how it reaches the account's
+Muse VM, and what wire protocol it speaks.
+
+The deliverable is understanding — a documented, reproducible picture of the connection plus a
+working client that proves it. Porting the connection to other transports (for example a Telegram
+bridge with one forum topic per Muse side chat) is a downstream feature request that builds on
+these findings, not the goal of the study.
 
 The whole research pipeline lives here: the capture and analysis scripts, the protobuf schemas
-recovered from Muse's web bundle, sanitized traces, the written findings, and a working
-read-only Python client that speaks Muse's encrypted protocol.
+recovered from Muse's web bundle, sanitized traces, the written findings, a working read-only
+Python client that speaks Muse's encrypted protocol, and agent skills that re-verify and
+re-discover the protocol over time.
 
 ## What was established
 
@@ -23,11 +30,14 @@ Full write-up: [`docs/2026-12-03-study/`](docs/2026-12-03-study/README.md).
 | `docs/2026-12-03-study/` | Findings: protocol write-up, live-client verification, the 431-route RPC table |
 | `client/` | The Python Muse client (see below) |
 | `proto/` | Protobuf schemas recovered from the muse.ai bundle (`.proto` + raw `.desc`) |
-| `scripts/capture/` | `cdplog.py` (Chrome CDP HTTP/WS logger), `dumpcookies.py` (exports the muse/meta cookies to a 0600 file) |
+| `scripts/capture/` | `cdplog.py` (Chrome CDP HTTP/WS logger), `dumpcookies.py` (exports the muse/meta cookies to a 0600 file), `beeper_token.py` (copies the Beeper Desktop Matrix token for read-only bridge checks) |
+| `scripts/env_config.py` | Loads the repo-root `.env` for scripts and skills |
 | `scripts/analysis/` | `fetch_js_chunks.sh`, `extract_protos.py`, `grep_rpc_routes.py`, `sanitize_trace.py`, `js-chunk-urls.txt` |
 | `traces/2026-12-03-study/beeper/` | Beeper bridge login flows, provisioning responses, Desktop log excerpt |
 | `traces/2026-12-03-study/muse/` | Sanitized muse.ai web session capture |
-| `tests/` | Offline tests: Noise XX round-trip against a local responder, framing, payload codecs |
+| `tests/` | Offline tests: Noise XX round-trip against a local responder, framing, payload codecs, skill format and drift detection |
+| `.agents/skills/` | Agent skills (Agent Skills format, vendor-agnostic) for re-verifying and re-discovering the protocol |
+| `.env.example` | Account reference for every run: `MUSE_EMAIL`, `BEEPER_EMAIL`, plus local secret paths |
 
 ### `client/`
 
@@ -47,7 +57,7 @@ pip install -r requirements.txt
 python -m unittest discover tests
 
 # Export cookies from a signed-in Chrome (CDP on :29229), then:
-python scripts/capture/dumpcookies.py
+python scripts/capture/dumpcookies.py        # writes $MUSE_COOKIES (default ~/capture/secrets/cookies.json)
 python client/list_sessions.py --cookies ~/capture/secrets/cookies.json
 ```
 
@@ -59,6 +69,24 @@ GET /api/session/list -> 200 (application/json, 797B)
 2 session(s)
   - [side chat] 'Three trip ideas' id=… unread=0
   - [main] 'Explore AI assistant capabilities' id=… unread=0
+```
+
+## Agent skills
+
+Two skills under `.agents/skills/`, in the open [Agent Skills](https://agentskills.io/specification)
+format (`SKILL.md` + `scripts/`, with `agents/openai.yaml` UI metadata). Any agent with a VM can run them.
+
+| Skill | Question it answers | Entry point |
+| --- | --- | --- |
+| `muse-beeper-verify` | Does the documented workflow still work, assuming the protocol is unchanged? Pass/fail per stage: cookies → auth → VM wake → gateway token → Noise handshake → framing → session list, plus Beeper's bridge login flows | `scripts/verify.py` |
+| `muse-beeper-update` | Did Muse or Beeper change? Re-derives routes, protobuf descriptors and protocol invariants from a fresh bundle, diffs them against `docs/2026-12-03-study/protocol-baseline.json`, and guides updating the client and the verify workflow | `scripts/discover.py` |
+
+Both read accounts and paths from a repo-root `.env` (copy `.env.example`; emails and paths only, never secrets).
+
+```bash
+cp .env.example .env   # set MUSE_EMAIL and BEEPER_EMAIL
+python .agents/skills/muse-beeper-verify/scripts/verify.py          # exit 0 = workflow intact
+python .agents/skills/muse-beeper-update/scripts/discover.py        # exit 0 = no drift
 ```
 
 ## Re-running the research pipeline

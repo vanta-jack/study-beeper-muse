@@ -103,16 +103,17 @@ A side chat is a **session** with a thread UUID (URL `muse.ai/thread/<uuid>`).
 4. `hatch_sess` (session), `hatch_gw` (gateway), `hatch_vml` (VM lease) — Beeper stores these.
 5. `frl_access_token` = Beeper's `renewable_session`; "renewable" = re-mint session from it.
 
-## 5. What this means for a Telegram port
-Capturing traffic is NOT enough and a MITM proxy won't work: content is Noise-encrypted
-AND the server is attested with SEV-SNP. A port must reimplement the client stack:
+## 5. Implications for downstream ports (example: Telegram)
+Porting is a feature request built on this study, not its goal. Whatever the target transport,
+capturing traffic is NOT enough and a MITM proxy won't work: content is Noise-encrypted
+AND the server is attested with SEV-SNP. Any port must reimplement the client stack:
 
 1. Login: OTP → FRL token → `hatch_*` cookies (or accept pasted `hatch_sess`).
 2. `vm/wake` + `/api/hatch/token` to get `vm_id` + gateway `auth_token`.
 3. Noise_XX_25519_AESGCM_SHA256 handshake over `wss://hatch.metaaivm.com/v1/noise`.
    Decide whether to verify SEV-SNP attestation (Beeper's connector must handle this too).
 4. Custom frame codec + zstd + the HTTP-over-Noise RPC above.
-5. Map to Telegram:
+5. Map onto the target transport — Telegram as the worked example:
    - main chat / each side chat (session) → one forum topic; key on thread UUID.
    - session.start/rename/delete/archive ↔ createForumTopic/editForumTopic/deleteForumTopic.
    - chat.stream ↔ send + stream reply into a message (edit) / draft.
