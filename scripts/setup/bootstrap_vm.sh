@@ -25,10 +25,15 @@ if curl -fs "$CDP/json/version" >/dev/null; then
 else
   CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
   [ -n "$CHROME" ] || { python3 -m playwright install chromium; CHROME="$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | tail -1)"; }
-  nohup "$CHROME" --remote-debugging-port="$PORT" --user-data-dir="$HOME/.muse-chrome" \
+  nohup "$CHROME" --headless=new --remote-debugging-port="$PORT" --user-data-dir="$HOME/.muse-chrome" \
     --no-first-run https://muse.ai/ >/tmp/muse-chrome.log 2>&1 &
   for _ in $(seq 20); do curl -fs "$CDP/json/version" >/dev/null && break; sleep 1; done
-  echo "chrome: started with CDP at $CDP (profile ~/.muse-chrome)"
+  if curl -fs "$CDP/json/version" >/dev/null; then
+    echo "chrome: started with CDP at $CDP (profile ~/.muse-chrome)"
+  else
+    echo "chrome: FAILED to come up at $CDP; see /tmp/muse-chrome.log" >&2
+    exit 1
+  fi
 fi
 
 if [ "${1:-}" != "--no-beeper" ]; then
