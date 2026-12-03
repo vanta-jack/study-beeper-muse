@@ -95,6 +95,19 @@ class Drift(unittest.TestCase):
         self.assertIn("http.vm_wake", probes)
         self.assertTrue(any(x["what"] == "Noise protocol names in bundle" for x in self.d.report["drift"]))
 
+    def test_recommendation_escalates_to_rebuild(self):
+        r = self.d.recommend
+        add = {"area": "routes", "severity": "additive"}
+        brk = lambda a: {"area": a, "severity": "breaking"}
+        self.assertEqual(r([]), "none")
+        self.assertEqual(r([add]), "record")
+        self.assertEqual(r([add, brk("routes")]), "patch")
+        self.assertEqual(r([brk("routes"), brk("protos"), brk("probes")]), "rebuild")
+        self.assertEqual(r([add, {"area": "probes", "severity": "model"}]), "rebuild")
+        self.assertEqual(self.d.severity("probes", "x", probe="noise.protocol"), "model")
+        self.assertEqual(self.d.severity("protos", "missing from bundle", file="noise_transport.proto.desc"), "model")
+        self.assertEqual(self.d.severity("routes", "baseline route moved", method="sessions.list"), "breaking")
+
 
 if __name__ == "__main__":
     unittest.main()

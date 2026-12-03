@@ -33,9 +33,44 @@ CHUNK_URL = re.compile(r"^https://muse\.ai/_next/[A-Za-z0-9._/@-]+\.js$")
 report = {"checks": {}, "drift": []}
 
 
+# Drift severity decides patch vs rebuild (see SKILL.md "Patch or rebuild"):
+#   additive - new surface; record it, nothing the client uses changed
+#   breaking - something the client uses changed, but the architecture in WORKING-THEORY.md holds
+#   model    - an assumption of the architecture itself is gone; patching the old client is wrong
+CORE_PROBES = {"noise.protocol", "gateway.path", "http.session_cookie"}
+CORE_DESCRIPTORS = {"noise_envelope.proto.desc", "noise_transport.proto.desc"}
+
+
+def severity(area, what, **kw):
+    if what in ("route table not found", "descriptors not found", "Noise protocol names in bundle"):
+        return "model"
+    if area == "probes":
+        return "model" if kw.get("probe") in CORE_PROBES else "breaking"
+    if area == "protos":
+        if what == "missing from bundle" and kw.get("file") in CORE_DESCRIPTORS:
+            return "model"
+        return "breaking"
+    if area == "routes":
+        return "additive" if what == "added" or (what == "changed" and kw.get("method") not in BASELINE["routes"]) else "breaking"
+    if area == "beeper":
+        return "additive" if what == "login flow added" else "breaking"
+    return "breaking"
+
+
+def recommend(items):
+    sev = {i["severity"] for i in items}
+    broken_areas = {i["area"] for i in items if i["severity"] == "breaking"}
+    if "model" in sev or len(broken_areas) >= 3:
+        return "rebuild"
+    if "breaking" in sev:
+        return "patch"
+    return "record" if items else "none"
+
+
 def drift(area, what, **kw):
-    report["drift"].append({"area": area, "what": what, **kw})
-    print(f"[DRIFT] {area}: {what}" + (f" {kw}" if kw else ""), flush=True)
+    sev = severity(area, what, **kw)
+    report["drift"].append({"area": area, "what": what, "severity": sev, **kw})
+    print(f"[DRIFT] {area} ({sev}): {what}" + (f" {kw}" if kw else ""), flush=True)
 
 
 def check(area, status, detail=""):
@@ -198,11 +233,13 @@ def main():
     else:
         check("beeper", "skip", "no Beeper token file (BEEPER_TOKEN_FILE / --beeper-token-file)")
 
+    report["recommendation"] = recommend(report["drift"])
     report["baseline_captured"] = BASELINE["captured"]
     report["accounts"] = {"muse_email": CFG.get("MUSE_EMAIL"), "beeper_email": CFG.get("BEEPER_EMAIL")}
     json.dump(report, open(a.report or os.path.join(a.work, "report.json"), "w"), indent=2)
     ran = [k for k, v in report["checks"].items() if v["status"] != "skip"]
-    print(f"RESULT: {len(report['drift'])} drift item(s) across {ran or 'no checks'}")
+    print(f"RESULT: {len(report['drift'])} drift item(s) across {ran or 'no checks'}; "
+          f"recommendation={report['recommendation']}")
     if not ran:
         return 2
     return 1 if report["drift"] else 0
