@@ -88,6 +88,7 @@ On a fresh VM, start with `bash scripts/setup/bootstrap_vm.sh` and `python scrip
 [`AGENTS.md`](AGENTS.md) lists what an agent can do alone and what needs the human (OTPs, sign-ins).
 `muse-beeper-update` grades drift as `additive`, `breaking` or `model` and recommends patching or
 rebuilding from a fresh capture, so a protocol change produces a new study rather than layers of shims.
+Either path waits for explicit human confirmation after discovery.
 
 Both read accounts and paths from a repo-root `.env` (copy `.env.example`; emails and paths only, never secrets).
 

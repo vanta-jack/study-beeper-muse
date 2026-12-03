@@ -1,6 +1,6 @@
 ---
 name: muse-beeper-update
-description: Re-discover how Beeper's muse bridge and the muse.ai client talk to Muse, diff the result against the documented baseline (RPC routes, protobuf descriptors, Noise/gateway/endpoint invariants, Beeper login flows), investigate any drift, and refresh the baseline, client and muse-beeper-verify workflow to match. Use when muse-beeper-verify fails, when Muse or Beeper ships an update, or when asked to check for new or unforeseen protocol changes. Not for routine smoke tests; use muse-beeper-verify for those.
+description: Re-discover how Beeper's muse bridge and the muse.ai client talk to Muse, diff the result against the documented baseline (RPC routes, protobuf descriptors, Noise/gateway/endpoint invariants, Beeper login flows), investigate any drift, propose a patch or a rebuild, and — only after explicit human confirmation — refresh the baseline, client and muse-beeper-verify workflow to match. Use when muse-beeper-verify fails, when Muse or Beeper ships an update, or when asked to check for new or unforeseen protocol changes. Not for routine smoke tests; use muse-beeper-verify for those.
 license: Apache-2.0
 compatibility: Requires Python 3.10+, requirements.txt (incl. playwright), a Chrome with remote debugging signed in to muse.ai, and network access to muse.ai and matrix.beeper.com. Needs judgment; meant for an agent with a VM.
 metadata:
@@ -73,9 +73,26 @@ even without drift:
   `cdplog.py` capture (after `sanitize_trace.py`) with `traces/2026-12-03-study/muse/` for new
   endpoints, cookies, query parameters or handshake payload shapes (e.g. msg2 `rv_challenge`).
 
-## 3. Patch or rebuild
+## 3. Human confirmation gate (mandatory)
 
-Decide this before writing code. The default pull is to patch what exists; resist it when the
+Discovery and investigation are read-only. **No change to the repo follows from them without
+explicit confirmation from the human**, whether the plan is a patch, a rebuild, or just recording
+additive drift in the baseline. Do not treat silence, an earlier approval, or the script's
+`recommendation` as confirmation.
+
+Stop and present:
+
+1. The drift items with their severities and the script's `recommendation` (from `.drift/report.json`).
+2. What you found investigating, separating observed evidence from inference.
+3. Your proposed plan — `patch` or `rebuild` (see below) — with the files you would touch, and why
+   if it differs from the script's recommendation.
+
+Then wait. The human may confirm, choose the other path, narrow the scope, or stop. Proceed only
+with what was confirmed; if new drift turns up while working, stop and confirm again.
+
+## 4. Patch or rebuild
+
+Decide what to propose before asking. The default pull is to patch what exists; resist it when the
 assumptions underneath have moved, or the repo accumulates code written for a protocol that no
 longer exists.
 
@@ -98,18 +115,17 @@ and delete anything the change made obsolete. No dead paths or shims for the old
 
 **Rebuild** (`rebuild`): treat the existing client as reference, not foundation.
 
-1. Ask the human to confirm before starting; a rebuild is a new study.
-2. Start `docs/YYYY-MM-DD-study/` and `traces/YYYY-MM-DD-study/`. Leave the old study untouched as history.
-3. Re-derive from evidence outward: fresh `cdplog.py` capture → bundle analysis → new
+1. Start `docs/YYYY-MM-DD-study/` and `traces/YYYY-MM-DD-study/`. Leave the old study untouched as history.
+2. Re-derive from evidence outward: fresh `cdplog.py` capture → bundle analysis → new
    `protocol-baseline.json` → client → tests. Do not copy old modules forward unless the new
    evidence shows they still hold; copy deliberately, file by file, and say why.
-4. Rewrite `WORKING-THEORY.md` from the new evidence, listing which old claims died.
-5. Point both skills (`metadata.baseline`, scripts) at the new study, and remove client code the
+3. Rewrite `WORKING-THEORY.md` from the new evidence, listing which old claims died.
+4. Point both skills (`metadata.baseline`, scripts) at the new study, and remove client code the
    new protocol no longer needs.
 
-## 4. Update the workflow
+## 5. Update the workflow
 
-When the drift is real and understood:
+When the drift is real and understood, and the human has confirmed the plan:
 
 1. Update the client (`client/`) and `proto/` (regenerate with `extract_protos.py` into `proto/`).
 2. Update `docs/2026-12-03-study/protocol-baseline.json` and `rpc-routes.jsonl`, and set `captured`

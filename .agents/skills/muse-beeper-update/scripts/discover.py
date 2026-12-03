@@ -240,6 +240,9 @@ def main():
     ran = [k for k, v in report["checks"].items() if v["status"] != "skip"]
     print(f"RESULT: {len(report['drift'])} drift item(s) across {ran or 'no checks'}; "
           f"recommendation={report['recommendation']}")
+    if report["drift"]:
+        print("NEXT: stop for explicit human confirmation before any patch or rebuild "
+              "(present the drift, your findings and the proposed plan; see SKILL.md section 3)")
     if not ran:
         return 2
     return 1 if report["drift"] else 0
