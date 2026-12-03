@@ -1,0 +1,6 @@
+interface:
+  display_name: "Muse/Beeper protocol update"
+  short_description: "Re-discover the Muse protocol and Beeper bridge surface, report drift, and refresh the verify workflow."
+  default_prompt: "Use $muse-beeper-update to check whether Muse or Beeper's muse bridge changed since the documented baseline, and update the baseline, client and verify suite if they did."
+policy:
+  allow_implicit_invocation: false
