@@ -99,6 +99,9 @@ async def live_stages(cookies_path):
         info = hp.decode_message2_payload(conn.msg2_payload)
         record("live.msg2_payload", info["kind"] == "standard",
                f"kind={info['kind']}" + ("" if info["kind"] == "standard" else " (RV challenge path is not implemented)"))
+        if info["kind"] != "standard":
+            record("live.session_list", True, "skipped: RV challenge handshake is not implemented", skipped=True)
+            return True
         route = BASELINE["routes"]["sessions.list"]
         status, rh, body = await conn.request(route["httpMethod"], route["path"], service=route["service"])
         j = json.loads(body)
@@ -159,7 +162,9 @@ def main():
         record("live", True, "--offline", skipped=True)
     else:
         asyncio.run(live_stages(a.cookies))
-    if a.beeper_token_file and os.path.exists(os.path.expanduser(a.beeper_token_file)):
+    if a.offline:
+        record("beeper.login_flows", True, "--offline", skipped=True)
+    elif a.beeper_token_file and os.path.exists(os.path.expanduser(a.beeper_token_file)):
         beeper_stage(a.beeper_token_file)
     else:
         record("beeper.login_flows", True, "no Beeper token file (BEEPER_TOKEN_FILE)", skipped=True)
@@ -169,6 +174,7 @@ def main():
               "accounts": {"muse_email": CFG.get("MUSE_EMAIL"), "beeper_email": CFG.get("BEEPER_EMAIL")}, "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
               "passed": not failed, "stages": results}
     if a.report:
+        os.makedirs(os.path.dirname(os.path.abspath(a.report)), exist_ok=True)
         json.dump(report, open(a.report, "w"), indent=2)
     print("RESULT:", "PASS" if not failed else f"FAIL ({', '.join(r['stage'] for r in failed)})")
     if any(r["stage"] == "live.cookies" and r["status"] == "fail" for r in results):
