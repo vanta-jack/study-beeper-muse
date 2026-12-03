@@ -26,6 +26,8 @@ them. Use only accounts the human owns or controls.
 
 ## 1. Produce the drift report
 
+0. `bash scripts/setup/bootstrap_vm.sh` on a fresh VM, then `python scripts/doctor.py` and resolve
+   every line it prints (HUMAN lines need the person: OTPs and sign-ins).
 1. Sign in to muse.ai as `MUSE_EMAIL` in the Chrome at `CHROME_CDP` and open a chat so the
    post-login bundle loads. Optionally start `scripts/capture/cdplog.py <cdp> .drift/raw.jsonl`
    **before** signing in to record the HTTP side.
@@ -36,7 +38,9 @@ them. Use only accounts the human owns or controls.
    python .agents/skills/muse-beeper-update/scripts/discover.py --report .drift/report.json
    ```
    Use `--chunks DIR` to analyse an already-downloaded bundle. Exit code: `0` no drift,
-   `1` drift found, `2` nothing could be checked.
+   `1` drift found, `2` nothing could be checked. Every drift item carries a `severity`
+   (`additive`, `breaking`, `model`) and the report a `recommendation` (`none`, `record`,
+   `patch`, `rebuild`) — see "Patch or rebuild" below.
 
 What it compares (fresh output lands in `.drift/`):
 
@@ -69,7 +73,41 @@ even without drift:
   `cdplog.py` capture (after `sanitize_trace.py`) with `traces/2026-12-03-study/muse/` for new
   endpoints, cookies, query parameters or handshake payload shapes (e.g. msg2 `rv_challenge`).
 
-## 3. Update the workflow
+## 3. Patch or rebuild
+
+Decide this before writing code. The default pull is to patch what exists; resist it when the
+assumptions underneath have moved, or the repo accumulates code written for a protocol that no
+longer exists.
+
+| Severity | Meaning | Examples |
+| --- | --- | --- |
+| `additive` | New surface; nothing the client uses changed | New routes, a new Beeper login flow |
+| `breaking` | Something the client uses changed; the architecture still holds | A baseline route moved, a descriptor gained fields, an endpoint renamed |
+| `model` | An assumption of the architecture is gone | Noise pattern changed, gateway path or session cookie gone, framing descriptors or the route table vanished |
+
+`discover.py` recommends `rebuild` on any `model` item, or on `breaking` items in three or more
+areas. Also choose **rebuild** yourself when any of these hold, whatever the script says:
+
+- A falsifier listed in `WORKING-THEORY.md` has been met.
+- The fix would need compatibility branches ("if old protocol … else …") in `client/`.
+- `muse-beeper-verify` fails at a stage before `live.noise_handshake` for a protocol reason, not an expired session.
+- You cannot explain the change from evidence (a fresh capture or the bundle), only work around it.
+
+**Patch** (`record` / `patch`): change the affected code in place, adjust the baseline and tests,
+and delete anything the change made obsolete. No dead paths or shims for the old behavior.
+
+**Rebuild** (`rebuild`): treat the existing client as reference, not foundation.
+
+1. Ask the human to confirm before starting; a rebuild is a new study.
+2. Start `docs/YYYY-MM-DD-study/` and `traces/YYYY-MM-DD-study/`. Leave the old study untouched as history.
+3. Re-derive from evidence outward: fresh `cdplog.py` capture → bundle analysis → new
+   `protocol-baseline.json` → client → tests. Do not copy old modules forward unless the new
+   evidence shows they still hold; copy deliberately, file by file, and say why.
+4. Rewrite `WORKING-THEORY.md` from the new evidence, listing which old claims died.
+5. Point both skills (`metadata.baseline`, scripts) at the new study, and remove client code the
+   new protocol no longer needs.
+
+## 4. Update the workflow
 
 When the drift is real and understood:
 
@@ -83,6 +121,7 @@ When the drift is real and understood:
    done when verify passes against production.
 6. Write what changed in `docs/<study>/protocol-findings.md`, keeping reported, implemented and
    verified behavior separate.
+7. Update `WORKING-THEORY.md` (claims, confidence, falsifiers) and bump its `last-update` and `commit`.
 
 If drift cannot be resolved (e.g. a new attestation or proof step the client cannot satisfy),
 stop and report the stage, the evidence and what is needed; do not weaken checks to make verify pass.

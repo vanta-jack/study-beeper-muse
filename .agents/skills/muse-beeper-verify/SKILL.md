@@ -30,7 +30,8 @@ Defaults come from the repo-root `.env` (copy `.env.example`). Never put secrets
 
 ## Steps
 
-1. `pip install -r requirements.txt` if the imports fail.
+1. On a fresh VM: `bash scripts/setup/bootstrap_vm.sh`. Then `python scripts/doctor.py` and resolve
+   what it lists; HUMAN lines (OTPs, sign-ins) need the person.
 2. Make sure a cookie export exists and is fresh. If `live.cookies` or `live.auth_check` fails,
    sign in to muse.ai as `MUSE_EMAIL` in a Chrome with CDP on `CHROME_CDP` (the human relays the
    6-digit OTP), then run `python scripts/capture/dumpcookies.py`.
@@ -69,5 +70,7 @@ Defaults come from the repo-root `.env` (copy `.env.example`). Never put secrets
 - **`auth_check` 401, or cookies rejected** — the session expired. Re-export cookies (step 2).
 - **Several stages fail, or a shape/field check fails** — the protocol likely moved. Run
   `muse-beeper-update` to find out what changed, then update the baseline, the client and this suite.
+- **Do not fix the client or loosen a check from here.** Verify only reports. Fixes belong to
+  `muse-beeper-update`, which decides whether to patch or rebuild.
 - Record the outcome in `docs/2026-12-03-study/client-verification.md`, keeping observed, implemented
   and verified behavior separate, and never paste session ids or account identifiers into the docs.
