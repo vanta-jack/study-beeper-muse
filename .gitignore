@@ -10,4 +10,4 @@ __pycache__/
 js-chunks/
 *.raw.jsonl
 raw.jsonl
-capture/
+/capture/
