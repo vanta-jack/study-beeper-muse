@@ -1,0 +1,50 @@
+# AGENTS.md
+
+Entry point for any AI agent (any vendor) working in this repo on a VM with a human in the loop.
+
+## What this repo is
+
+An architectural exploration and reverse-engineering study of how Beeper's `muse` bridge connects
+to Muse. The current understanding is in `WORKING-THEORY.md` (a dated snapshot, not final truth);
+the evidence is in `docs/<date>-study/` and `traces/<date>-study/`. Ports to other transports
+(e.g. Telegram) are downstream feature requests, not the goal.
+
+## Which skill to use
+
+| Situation | Skill |
+| --- | --- |
+| "Does the known workflow still work?" | `.agents/skills/muse-beeper-verify` |
+| verify failed, Muse/Beeper shipped an update, or "has anything changed?" | `.agents/skills/muse-beeper-update` |
+
+Verify never fixes anything. Update decides whether to **patch** the current client or **rebuild**
+from a fresh capture; follow its "Patch or rebuild" rules rather than the path of least resistance.
+
+## Getting a fresh VM ready
+
+```bash
+bash scripts/setup/bootstrap_vm.sh   # deps, .env from .env.example, Chrome with CDP on muse.ai, Beeper Desktop
+python scripts/doctor.py             # prints what is ready, and every AGENT / HUMAN action still needed
+```
+
+Rerun `doctor.py` until it exits 0, then run a skill.
+
+## Human in the loop
+
+Only a human can provide these. Ask for them; never work around them.
+
+| Need | When | How |
+| --- | --- | --- |
+| `MUSE_EMAIL`, `BEEPER_EMAIL` | first run | Accounts the human owns or controls; write them into `.env` |
+| Muse 6-digit OTP | cookie export missing or expired | Agent enters the email at muse.ai in the CDP Chrome; human relays the code |
+| Beeper login code | optional Beeper bridge checks | Agent signs in to Beeper Desktop; human relays the code; then `scripts/capture/beeper_token.py` |
+| A decision | update recommends `rebuild`, or a new attestation/proof step appears | Stop and report; do not weaken checks |
+
+Never use purchased, resold or shared accounts, or accounts the human does not control.
+
+## Ground rules
+
+- Read-only toward accounts unless the human asks otherwise: no messages, no side-chat changes, no approvals.
+- Secrets (`hatch_*` cookies, gateway/notary tokens, `frl_access_token`, Beeper tokens, raw captures)
+  stay outside git, `.env`, reports and docs. Sanitize every capture with `scripts/analysis/sanitize_trace.py`.
+- Keep reported, implemented and verified behavior separate in every doc you touch.
+- When a run changes the picture, update `WORKING-THEORY.md` and bump its `last-update` and `commit`.

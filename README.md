@@ -33,6 +33,8 @@ Full write-up: [`docs/2026-12-03-study/`](docs/2026-12-03-study/README.md).
 | `proto/` | Protobuf schemas recovered from the muse.ai bundle (`.proto` + raw `.desc`) |
 | `scripts/capture/` | `cdplog.py` (Chrome CDP HTTP/WS logger), `dumpcookies.py` (exports the muse/meta cookies to a 0600 file), `beeper_token.py` (copies the Beeper Desktop Matrix token for read-only bridge checks) |
 | `scripts/env_config.py` | Loads the repo-root `.env` for scripts and skills |
+| `scripts/setup/bootstrap_vm.sh`, `scripts/doctor.py` | Prepare a fresh VM (deps, CDP Chrome, Beeper Desktop) and list remaining agent/human actions |
+| [`AGENTS.md`](AGENTS.md) | Vendor-neutral entry point: which skill when, VM setup, human-in-the-loop steps |
 | `scripts/analysis/` | `fetch_js_chunks.sh`, `extract_protos.py`, `grep_rpc_routes.py`, `sanitize_trace.py`, `js-chunk-urls.txt` |
 | `traces/2026-12-03-study/beeper/` | Beeper bridge login flows, provisioning responses, Desktop log excerpt |
 | `traces/2026-12-03-study/muse/` | Sanitized muse.ai web session capture |
@@ -81,6 +83,11 @@ format (`SKILL.md` + `scripts/`, with `agents/openai.yaml` UI metadata). Any age
 | --- | --- | --- |
 | `muse-beeper-verify` | Does the documented workflow still work, assuming the protocol is unchanged? Pass/fail per stage: cookies → auth → VM wake → gateway token → Noise handshake → framing → session list, plus Beeper's bridge login flows | `scripts/verify.py` |
 | `muse-beeper-update` | Did Muse or Beeper change? Re-derives routes, protobuf descriptors and protocol invariants from a fresh bundle, diffs them against `docs/2026-12-03-study/protocol-baseline.json`, and guides updating the client and the verify workflow | `scripts/discover.py` |
+
+On a fresh VM, start with `bash scripts/setup/bootstrap_vm.sh` and `python scripts/doctor.py`;
+[`AGENTS.md`](AGENTS.md) lists what an agent can do alone and what needs the human (OTPs, sign-ins).
+`muse-beeper-update` grades drift as `additive`, `breaking` or `model` and recommends patching or
+rebuilding from a fresh capture, so a protocol change produces a new study rather than layers of shims.
 
 Both read accounts and paths from a repo-root `.env` (copy `.env.example`; emails and paths only, never secrets).
 
