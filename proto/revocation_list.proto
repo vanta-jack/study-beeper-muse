@@ -1,0 +1,24 @@
+// Recovered from muse.ai web bundle. Do not edit.
+syntax = "proto3";
+package revocation_list;
+
+message RevokedArtifact {
+  string namespace_name = 1;
+  bytes digest = 2;
+  string context = 3;
+  uint64 revoked_timestamp = 4;
+}
+
+message RevokedArtifactList {
+  repeated RevokedArtifact revoked_artifacts = 1;
+}
+
+message RevocationList {
+  repeated RevocationListEntry revocation_list = 1;
+  uint64 nonce = 2;
+}
+
+message SerializedRevocationList {
+  RevocationList revocation_list = 1;
+  bytes serialized_rl = 2;
+}

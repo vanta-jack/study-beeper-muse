@@ -1,0 +1,10 @@
+# Secrets and raw captures never go in git
+secrets/
+*.secret.json
+cookies.json
+traces/**/raw/
+*.raw.jsonl
+__pycache__/
+*.pyc
+.venv/
+js-chunks/

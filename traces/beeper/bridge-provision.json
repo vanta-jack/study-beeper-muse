@@ -1,0 +1,74 @@
+{
+ "whoami": {
+  "network": {
+   "displayname": "Muse",
+   "network_url": "https://muse.ai",
+   "network_icon": "",
+   "network_id": "muse",
+   "beeper_bridge_type": "muse",
+   "default_command_prefix": "!muse"
+  },
+  "homeserver": "beeper.local",
+  "bridge_bot": "@musebot:beeper.local",
+  "command_prefix": "!muse",
+  "logins": [],
+  "login_flows": [
+   {
+    "id": "email",
+    "name": "Email or mobile number",
+    "description": "Sign in with the email or mobile number you use for Muse."
+   },
+   {
+    "id": "cookies",
+    "name": "Browser",
+    "description": "Sign in to Muse in a browser window."
+   },
+   {
+    "id": "native_session",
+    "name": "Session cookies",
+    "description": "Paste the cookies from a browser where you're signed in to Muse."
+   },
+   {
+    "id": "renewable_session",
+    "name": "Sign-in token",
+    "description": "Paste a Muse sign-in token."
+   }
+  ]
+ },
+ "login/flows": {
+  "flows": [
+   {
+    "id": "email",
+    "name": "Email or mobile number",
+    "description": "Sign in with the email or mobile number you use for Muse."
+   },
+   {
+    "id": "cookies",
+    "name": "Browser",
+    "description": "Sign in to Muse in a browser window."
+   },
+   {
+    "id": "native_session",
+    "name": "Session cookies",
+    "description": "Paste the cookies from a browser where you're signed in to Muse."
+   },
+   {
+    "id": "renewable_session",
+    "name": "Sign-in token",
+    "description": "Paste a Muse sign-in token."
+   }
+  ]
+ },
+ "capabilities": {
+  "resolve_identifier": {
+   "create_dm": false,
+   "lookup_phone": false,
+   "lookup_email": false,
+   "lookup_username": false,
+   "any_phone": false,
+   "contact_list": false,
+   "search": false
+  },
+  "group_creation": null
+ }
+}
