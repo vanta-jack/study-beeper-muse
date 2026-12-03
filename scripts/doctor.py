@@ -33,9 +33,10 @@ def main():
         line(False, "dependencies", f"missing {e.name}", "AGENT bash scripts/setup/bootstrap_vm.sh")
     env = os.path.exists(os.path.join(ROOT, ".env"))
     line(env, ".env", "present" if env else "missing", "AGENT cp .env.example .env")
-    for k in ("MUSE_EMAIL", "BEEPER_EMAIL"):
-        line(bool(CFG.get(k)), k, "set" if CFG.get(k) else "empty",
-             f"HUMAN give the {k} of an account you own; the agent writes it to .env")
+    line(bool(CFG.get("MUSE_EMAIL")), "MUSE_EMAIL", "set" if CFG.get("MUSE_EMAIL") else "empty",
+         "HUMAN give the MUSE_EMAIL of an account you own; the agent writes it to .env")
+    line(bool(CFG.get("BEEPER_EMAIL")), "BEEPER_EMAIL", "set" if CFG.get("BEEPER_EMAIL") else "empty",
+         "HUMAN give the BEEPER_EMAIL of an account you own; the agent writes it to .env  (optional)")
 
     cdp = CFG["CHROME_CDP"]
     try:
