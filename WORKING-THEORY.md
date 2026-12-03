@@ -1,6 +1,6 @@
 ---
 last-update: 2026-12-03
-commit: 6a28493
+commit: 9071c47
 ---
 
 # Working theory — how Beeper connects to Muse
