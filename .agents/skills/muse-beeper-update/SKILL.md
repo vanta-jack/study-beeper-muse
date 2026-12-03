@@ -29,7 +29,7 @@ them. Use only accounts the human owns or controls.
 0. `bash scripts/setup/bootstrap_vm.sh` on a fresh VM, then `python scripts/doctor.py` and resolve
    every line it prints (HUMAN lines need the person: OTPs and sign-ins).
 1. Sign in to muse.ai as `MUSE_EMAIL` in the Chrome at `CHROME_CDP` and open a chat so the
-   post-login bundle loads. Optionally start `scripts/capture/cdplog.py <cdp> .drift/raw.jsonl`
+   post-login bundle loads. Optionally start `scripts/capture/cdplog.py <cdp> .drift/raw.jsonl --reload`
    **before** signing in to record the HTTP side.
 2. Optional, for the Beeper check: `python scripts/capture/beeper_token.py` while Beeper Desktop is
    signed in as `BEEPER_EMAIL`.

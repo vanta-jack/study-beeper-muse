@@ -100,7 +100,7 @@ python .agents/skills/muse-beeper-update/scripts/discover.py        # exit 0 = n
 
 ## Re-running the research pipeline
 
-1. Sign in to muse.ai in Chrome (CDP on `:29229`) and run `scripts/capture/cdplog.py` to record traffic.
+1. Sign in to muse.ai in Chrome (CDP on `:29229`) and run `scripts/capture/cdplog.py <cdp> <out> --reload` to record traffic (`--reload` reopens sockets that were already connected).
 2. `scripts/capture/dumpcookies.py` → `~/capture/secrets/cookies.json` (never committed).
 3. `scripts/analysis/fetch_js_chunks.sh scripts/analysis/js-chunk-urls.txt js-chunks/`, then
    `extract_protos.py js-chunks proto` and `grep_rpc_routes.py js-chunks > docs/2026-12-03-study/rpc-routes.jsonl`.
