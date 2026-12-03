@@ -25,8 +25,8 @@ Full write-up: [`docs/2026-12-03-study/`](docs/2026-12-03-study/README.md).
 | `proto/` | Protobuf schemas recovered from the muse.ai bundle (`.proto` + raw `.desc`) |
 | `scripts/capture/` | `cdplog.py` (Chrome CDP HTTP/WS logger), `dumpcookies.py` (exports the muse/meta cookies to a 0600 file) |
 | `scripts/analysis/` | `fetch_js_chunks.sh`, `extract_protos.py`, `grep_rpc_routes.py`, `sanitize_trace.py`, `js-chunk-urls.txt` |
-| `traces/beeper/` | Beeper bridge login flows, provisioning responses, Desktop log excerpt |
-| `traces/muse/` | Sanitized muse.ai web session capture |
+| `traces/2026-12-03-study/beeper/` | Beeper bridge login flows, provisioning responses, Desktop log excerpt |
+| `traces/2026-12-03-study/muse/` | Sanitized muse.ai web session capture |
 | `tests/` | Offline tests: Noise XX round-trip against a local responder, framing, payload codecs |
 
 ### `client/`
@@ -67,7 +67,7 @@ GET /api/session/list -> 200 (application/json, 797B)
 2. `scripts/capture/dumpcookies.py` → `~/capture/secrets/cookies.json` (never committed).
 3. `scripts/analysis/fetch_js_chunks.sh scripts/analysis/js-chunk-urls.txt js-chunks/`, then
    `extract_protos.py js-chunks proto` and `grep_rpc_routes.py js-chunks > docs/2026-12-03-study/rpc-routes.jsonl`.
-4. `sanitize_trace.py raw.jsonl traces/muse/<name>.sanitized.jsonl` before committing any capture.
+4. `sanitize_trace.py raw.jsonl traces/2026-12-03-study/muse/<name>.sanitized.jsonl` before committing any capture.
 
 ## Ground rules
 
