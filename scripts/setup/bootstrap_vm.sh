@@ -8,8 +8,10 @@
 # BEEPER_APPIMAGE_URL (default: the build used on 2026-12-03; newer builds: https://beeper.com/download).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+# A value already in the shell wins over .env (matches scripts/env_config.py).
+SHELL_CHROME_CDP="${CHROME_CDP:-}"
 [ -f "$ROOT/.env" ] && set -a && . "$ROOT/.env" && set +a
-CDP="${CHROME_CDP:-http://localhost:29229}"
+CDP="${SHELL_CHROME_CDP:-${CHROME_CDP:-http://localhost:29229}}"
 PORT="${CDP##*:}"
 BEEPER_URL="${BEEPER_APPIMAGE_URL:-https://beeper-desktop.download.beeper.com/builds/Beeper-4.3.366-x86_64.AppImage}"
 BEEPER_DIR="${BEEPER_DIR:-$HOME/beeper}"
