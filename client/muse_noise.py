@@ -34,6 +34,8 @@ class MuseNoise:
         await ws.send(hs.write_message1(msg1_payload))
         log(f"noise: msg1 sent (payload {len(msg1_payload)}B)")
         m2 = await asyncio.wait_for(ws.recv(), 20)
+        # Known gap: msg2 carries the VM's SEV-SNP attestation, which the web client verifies and
+        # this read-only research client does not. See WORKING-THEORY.md "Known gaps".
         p2 = hs.read_message2(m2)
         log(f"noise: msg2 ok ({len(m2)}B, payload {len(p2)}B, server static {hs.rs.hex()[:16]}…)")
         await ws.send(hs.write_message3(b""))
