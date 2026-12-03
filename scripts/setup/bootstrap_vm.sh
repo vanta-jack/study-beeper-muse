@@ -16,7 +16,8 @@ PORT="${CDP##*:}"
 BEEPER_URL="${BEEPER_APPIMAGE_URL:-https://beeper-desktop.download.beeper.com/builds/Beeper-4.3.366-x86_64.AppImage}"
 BEEPER_DIR="${BEEPER_DIR:-$HOME/beeper}"
 
-python3 -m pip install -q -r "$ROOT/requirements.txt"
+python3 -m pip install -q -r "$ROOT/requirements.txt" \
+  || python3 -m pip install -q --break-system-packages -r "$ROOT/requirements.txt"
 [ -f "$ROOT/.env" ] || { cp "$ROOT/.env.example" "$ROOT/.env"; echo "created .env from .env.example: fill MUSE_EMAIL and BEEPER_EMAIL"; }
 
 if curl -fs "$CDP/json/version" >/dev/null; then
