@@ -1,6 +1,7 @@
-import asyncio, json, sys, time
+import asyncio, json, os, sys, time
 from playwright.async_api import async_playwright
-OUT = open(sys.argv[2], "a")
+# The capture holds live cookies and tokens: keep it owner-readable only.
+OUT = open(os.open(sys.argv[2], os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600), "a")
 def log(kind, **kw):
     kw["t"] = time.time(); kw["kind"] = kind
     OUT.write(json.dumps(kw) + "\n"); OUT.flush()

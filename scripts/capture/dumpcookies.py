@@ -7,6 +7,7 @@ async def main():
         for c in b.contexts: ck+=await c.cookies()
         ck=[c for c in ck if 'muse' in c['domain'] or 'meta' in c['domain']]
         path=os.path.expanduser(os.environ.get('MUSE_COOKIES','~/capture/secrets/cookies.json'))
-        json.dump(ck,open(path,'w')); os.chmod(path,0o600)
+        os.makedirs(os.path.dirname(path),exist_ok=True)
+        with open(os.open(path,os.O_WRONLY|os.O_CREAT|os.O_TRUNC,0o600),'w') as f: json.dump(ck,f)
         for c in ck: print(c['domain'],c['name'],len(c['value']),c.get('httpOnly'),c.get('expires'))
 asyncio.run(main())

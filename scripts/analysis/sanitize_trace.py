@@ -7,6 +7,7 @@ Usage: python sanitize_trace.py raw.jsonl out.jsonl
 import ast, json, re, sys, urllib.parse as up
 
 SECRET_KEYS = re.compile(r'(token|auth|cookie|sess|secret|password|otp|code|nonce|key|signature|binding|frl_|hatch_)', re.I)
+IPV4 = re.compile(r'\b(?:\d{1,3}\.){3}\d{1,3}\b')
 UUID = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', re.I)
 LONG = re.compile(r'[A-Za-z0-9_\-+/=.]{32,}')
 EMAIL = re.compile(r'[\w.+-]+@[\w-]+\.[\w.]+')
@@ -16,6 +17,7 @@ def scrub(s):
     if not s:
         return s
     s = EMAIL.sub('<email>', s)
+    s = IPV4.sub('<ip>', s)
     s = UUID.sub('<uuid>', s)
     s = re.sub(r'("?(?:otp_code|contact_point|frl_access_token|access_token|token|notary_token|session_binding_id|viewer_id|account_id|user_id|fbid)"?\\?"?\s*[:=]\s*\\?"?)[^"&,}\s]+', r'\1<redacted>', s)
     return LONG.sub(lambda m: f'<{len(m.group(0))}b>', s)
@@ -34,7 +36,7 @@ def main(src, dst):
         e = json.loads(line)
         k = e['kind']
         if k == 'http':
-            if any(x in e['url'] for x in SKIP) or 'facebook' in e['url'] or 'falco' in e['url']:
+            if any(x in e['url'] for x in SKIP) or 'facebook' in e['url'] or 'falco' in e['url'] or 'client-ip' in e['url']:
                 continue
             e = dict(kind=k, t=e['t'], method=e['method'], url=url(e['url']), status=e['status'],
                      req_headers=headers(e.get('req_headers')), resp_headers=headers(e.get('resp_headers')),
