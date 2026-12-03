@@ -27,6 +27,7 @@ Full write-up: [`docs/2026-12-03-study/`](docs/2026-12-03-study/README.md).
 
 | Path | What |
 | --- | --- |
+| [`WORKING-THEORY.md`](WORKING-THEORY.md) | Current working theory of the connection: claim, evidence, confidence, falsifiers (dated snapshot) |
 | `docs/2026-12-03-study/` | Findings: protocol write-up, live-client verification, the 431-route RPC table |
 | `client/` | The Python Muse client (see below) |
 | `proto/` | Protobuf schemas recovered from the muse.ai bundle (`.proto` + raw `.desc`) |
