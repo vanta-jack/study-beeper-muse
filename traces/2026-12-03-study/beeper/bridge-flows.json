@@ -1,0 +1,133 @@
+{
+ "email": {
+  "login_id": "dc8n67fkghtc73bo1lu0",
+  "type": "user_input",
+  "step_id": "muse.email",
+  "txn_id": "bls_dc8n67fkghtc73bo1lug",
+  "instructions": "Enter the email or mobile number you use for Muse. Muse will send you a 6-digit code.",
+  "user_input": {
+   "attachments": null,
+   "fields": [
+    {
+     "type": "username",
+     "id": "email",
+     "autofill_domain": "muse.ai",
+     "min_length": 3,
+     "max_length": 320,
+     "name": "Email or mobile number",
+     "description": "Include the country code for a mobile number, like +1 555 123 4567."
+    }
+   ]
+  }
+ },
+ "cookies": {
+  "login_id": "dc8n67fkghtc73bo1m00",
+  "type": "cookies",
+  "step_id": "muse.cookies",
+  "txn_id": "bls_dc8n67fkghtc73bo1m0g",
+  "cookies": {
+   "url": "https://muse.ai/",
+   "fields": [
+    {
+     "id": "hatch_sess",
+     "required": true,
+     "sources": [
+      {
+       "type": "cookie",
+       "name": "hatch_sess",
+       "cookie_domain": "muse.ai"
+      }
+     ],
+     "pattern": ".+"
+    },
+    {
+     "id": "hatch_gw",
+     "required": false,
+     "sources": [
+      {
+       "type": "cookie",
+       "name": "hatch_gw",
+       "cookie_domain": "muse.ai"
+      }
+     ]
+    },
+    {
+     "id": "hatch_vml",
+     "required": false,
+     "sources": [
+      {
+       "type": "cookie",
+       "name": "hatch_vml",
+       "cookie_domain": "muse.ai"
+      }
+     ]
+    }
+   ]
+  },
+  "instructions": "Sign in to Muse to connect your account."
+ },
+ "native_session": {
+  "login_id": "dc8n67nkghtc73bo1m1g",
+  "type": "user_input",
+  "step_id": "muse.native_session",
+  "txn_id": "bls_dc8n67nkghtc73bo1m20",
+  "instructions": "Paste the cookies from a browser where you're signed in to Muse.",
+  "user_input": {
+   "attachments": null,
+   "fields": [
+    {
+     "type": "password",
+     "id": "hatch_sess",
+     "min_length": 1,
+     "max_length": 65536,
+     "name": "Session cookie",
+     "description": "hatch_sess"
+    },
+    {
+     "type": "password",
+     "id": "hatch_vml",
+     "optional": true,
+     "max_length": 65536,
+     "name": "VM lease cookie (optional)",
+     "description": "hatch_vml"
+    },
+    {
+     "type": "password",
+     "id": "hatch_gw",
+     "optional": true,
+     "max_length": 65536,
+     "name": "Gateway cookie (optional)",
+     "description": "hatch_gw"
+    }
+   ]
+  }
+ },
+ "renewable_session": {
+  "login_id": "dc8n67nkghtc73bo1m30",
+  "type": "user_input",
+  "step_id": "muse.renewable_session",
+  "txn_id": "bls_dc8n67nkghtc73bo1m3g",
+  "instructions": "Paste your Muse sign-in token.",
+  "user_input": {
+   "attachments": null,
+   "fields": [
+    {
+     "type": "password",
+     "id": "frl_access_token",
+     "min_length": 1,
+     "max_length": 65536,
+     "name": "Sign-in token",
+     "description": ""
+    },
+    {
+     "type": "password",
+     "id": "frl_account_id",
+     "optional": true,
+     "max_length": 4096,
+     "name": "Account ID (optional)",
+     "description": ""
+    }
+   ]
+  }
+ }
+}

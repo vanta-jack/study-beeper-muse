@@ -1,0 +1,47 @@
+// Recovered from muse.ai web bundle. Do not edit.
+syntax = "proto3";
+package thatch.attestation.v1;
+
+enum Platform {
+  NON_TEE = 0;
+  AMD_SEV_SNP = 1;
+}
+
+message AmdSevSnpCertChain {
+  bytes vcek_pem = 1;
+  bytes ask_pem = 2;
+  bytes crl = 4;
+}
+
+message SnpEvidence {
+  bytes report = 1;
+  AmdSevSnpCertChain certs = 2;
+}
+
+message ReportDataInput {
+  bytes x25519_public_key = 1;
+  bytes client_nonce = 2;
+}
+
+message TransparencyProof {
+  oneof proof {
+    bytes sigstore = 1;
+    bytes cloudflare = 2;
+  }
+}
+
+message RevocationEvidence {
+  bytes serialized_rl = 1;
+  TransparencyProof transparency_proof = 2;
+}
+
+message AttestationBundle {
+  Platform platform = 1;
+  bytes report_data_input = 2;
+  bytes image_manifest = 20;
+  TransparencyProof transparency_proof = 21;
+  RevocationEvidence revocation_evidence = 22;
+  oneof evidence {
+    SnpEvidence snp = 10;
+  }
+}

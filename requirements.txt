@@ -1,0 +1,5 @@
+cryptography>=3.4
+websockets>=12
+zstandard>=0.22
+protobuf>=4.21
+playwright>=1.40  # only for tools/capture

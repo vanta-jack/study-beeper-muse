@@ -1,0 +1,50 @@
+{
+  "_comment": "Protocol invariants the Muse client depends on. muse-beeper-verify asserts these still hold; muse-beeper-update re-derives them from a fresh muse.ai bundle and reports drift. Update together with docs/2026-12-03-study/protocol-findings.md.",
+  "captured": "2026-12-03",
+  "http": {
+    "base": "https://muse.ai",
+    "auth_check": "/api/auth/check",
+    "vm_wake": "/api/hatch/vm/wake",
+    "gateway_token": "/api/hatch/token",
+    "session_cookie": "hatch_sess",
+    "optional_cookies": ["hatch_gw", "hatch_vml"],
+    "renewable_token_field": "frl_access_token"
+  },
+  "gateway": {
+    "ws": "wss://hatch.metaaivm.com/v1/noise",
+    "query_params": ["vm_id", "auth_token", "notary_token", "app_id", "app_version", "request_id"],
+    "app_id": "hatch-web",
+    "app_version": "2"
+  },
+  "noise": {
+    "protocol": "Noise_XX_25519_AESGCM_SHA256",
+    "msg1_payload": "protobuf {1: bytes client_nonce[32]}",
+    "msg3_payload_standard": "empty"
+  },
+  "framing": {
+    "transport_message": "ingress_rev_proxy.NoiseTransportFrame",
+    "request_message": "hatch.noise.ServiceRequest",
+    "response_message": "hatch.noise.ServiceResponse",
+    "max_chunk": 65489,
+    "max_chunks": 256,
+    "services": {"daemon": 0, "sentinel": 1, "vault": 2, "authd": 3, "ssh_access": 4, "yolk": 5}
+  },
+  "routes": {
+    "sessions.list": {"httpMethod": "GET", "path": "/api/session/list", "service": "daemon"},
+    "sessions.get": {"httpMethod": "GET", "path": "/api/session/list/{id}", "service": "daemon"},
+    "chat.stream": {"httpMethod": "POST", "path": "/chat/stream", "service": "daemon"},
+    "chat.subscribe": {"httpMethod": "POST", "path": "/chat/subscribe", "service": "daemon"},
+    "chat.stream_events": {"httpMethod": "POST", "path": "/chat/stream-events", "service": "daemon"}
+  },
+  "session_list_response": {
+    "envelope": ["ok", "result"],
+    "session_fields": ["session_id", "title", "is_primary", "unread_count"]
+  },
+  "beeper": {
+    "bridge": "muse",
+    "network_url": "https://muse.ai",
+    "bot": "@musebot:beeper.local",
+    "provision_base": "https://matrix.beeper.com/_matrix/client/unstable/com.beeper.bridge/muse/_matrix/provision/v3",
+    "login_flows": ["email", "cookies", "native_session", "renewable_session"]
+  }
+}
