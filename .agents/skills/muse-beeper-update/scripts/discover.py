@@ -181,8 +181,10 @@ def step_probes(chunks):
     for k in missing:
         drift("probes", "baseline string no longer in bundle", probe=k, value=probes[k])
     found = sorted(set(re.findall(r"Noise_[A-Za-z0-9]+_[A-Za-z0-9]+_[A-Za-z0-9]+_[A-Za-z0-9]+", blob)))
-    if found and found != [n["protocol"]]:
+    if found and n["protocol"] not in found:
         drift("probes", "Noise protocol names in bundle", found=found)
+    elif len(found) > 1:
+        report["noise_names_extra"] = [f for f in found if f != n["protocol"]]
     check("probes", "ok", f"{len(probes) - len(missing)}/{len(probes)} baseline strings present")
 
 
