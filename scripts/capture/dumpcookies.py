@@ -10,10 +10,11 @@ async def main():
         for c in b.contexts: ck+=await c.cookies()
         ck=[c for c in ck if 'muse' in c['domain'] or 'meta' in c['domain']]
         path=path_of(CFG,'MUSE_COOKIES')
-        os.makedirs(os.path.dirname(path),exist_ok=True)
+        d=os.path.dirname(path) or '.'
+        os.makedirs(d,exist_ok=True)
         # mkstemp creates the file 0600; os.replace swaps it in atomically, so the old export
         # is never truncated and never keeps looser permissions.
-        fd,tmp=tempfile.mkstemp(dir=os.path.dirname(path),prefix='.cookies-')
+        fd,tmp=tempfile.mkstemp(dir=d,prefix='.cookies-')
         with open(fd,'w') as f: json.dump(ck,f)
         os.replace(tmp,path)
         for c in ck: print(c['domain'],c['name'],len(c['value']),c.get('httpOnly'),c.get('expires'))
