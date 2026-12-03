@@ -1,21 +1,21 @@
 // Recovered from muse.ai web bundle. Do not edit.
-syntax = "proto3";
+syntax = "proto2";
 package plexi_core.types;
 
 message Epoch {
-  uint64 inner = 1;
+  required uint64 inner = 1;
 }
 
 message SignatureMessage {
-  uint32 ciphersuite = 1;
-  string namespace = 2;
-  uint64 timestamp = 3;
-  Epoch epoch = 4;
-  bytes digest = 5;
+  required uint32 ciphersuite = 1;
+  required string namespace = 2;
+  required uint64 timestamp = 3;
+  required Epoch epoch = 4;
+  required bytes digest = 5;
 }
 
 message SignatureResponse {
-  SignatureMessage message = 1;
-  bytes signature = 2;
-  uint32 key_id = 3;
+  required SignatureMessage message = 1;
+  required bytes signature = 2;
+  optional uint32 key_id = 3;
 }
