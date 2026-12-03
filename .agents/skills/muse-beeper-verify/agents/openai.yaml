@@ -1,0 +1,6 @@
+interface:
+  display_name: "Muse/Beeper protocol verify"
+  short_description: "Re-run the documented Beeper↔Muse connection workflow and report pass/fail per stage."
+  default_prompt: "Use $muse-beeper-verify to check that the documented Muse connection workflow still works end to end, and summarize which stages passed."
+policy:
+  allow_implicit_invocation: true
