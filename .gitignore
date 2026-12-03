@@ -11,3 +11,7 @@ js-chunks/
 *.raw.jsonl
 raw.jsonl
 /capture/
+
+# Local account config (copy from .env.example)
+.env
+.drift/
