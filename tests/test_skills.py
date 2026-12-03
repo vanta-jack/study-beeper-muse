@@ -42,14 +42,19 @@ class EnvConfig(unittest.TestCase):
     def test_env_file_and_overrides(self):
         with tempfile.NamedTemporaryFile("w", suffix=".env", delete=False) as f:
             f.write("# c\nMUSE_EMAIL=m@example.com\nBEEPER_EMAIL='b@example.com'\nMUSE_COOKIES=\n")
-        os.environ.pop("MUSE_EMAIL", None); os.environ["BEEPER_EMAIL"] = "override@example.com"
+        saved = {k: os.environ.pop(k, None) for k in ("MUSE_EMAIL", "BEEPER_EMAIL", "MUSE_COOKIES")}
+        os.environ["BEEPER_EMAIL"] = "override@example.com"
         try:
             cfg = env_config.load_env(f.name)
             self.assertEqual(cfg["MUSE_EMAIL"], "m@example.com")
             self.assertEqual(cfg["BEEPER_EMAIL"], "override@example.com")
             self.assertEqual(cfg["MUSE_COOKIES"], env_config.DEFAULTS["MUSE_COOKIES"])
         finally:
-            os.unlink(f.name); os.environ.pop("BEEPER_EMAIL", None); os.environ.pop("MUSE_EMAIL", None)
+            os.unlink(f.name)
+            for k, v in saved.items():
+                os.environ.pop(k, None)
+                if v is not None:
+                    os.environ[k] = v
 
     def test_example_lists_both_accounts(self):
         keys = {l.split("=")[0] for l in open(os.path.join(ROOT, ".env.example")) if "=" in l and not l.startswith("#")}
@@ -77,7 +82,7 @@ class Drift(unittest.TestCase):
                 ",noiseOnly:!0" if r["noiseOnly"] else "")
             + ("" if not r["streamMode"] else "") for r in routes if r["method"] != "chat.cancel")
         js += '{method:"brand.new",httpMethod:"GET",path:"/brand/new"}'
-        self.d.step_routes(self.write_bundle(js))
+        self.d.step_routes(self.write_bundle(js), self.tmp)
         kinds = {(x["what"], x.get("method")) for x in self.d.report["drift"]}
         self.assertIn(("added", "brand.new"), kinds)
         self.assertIn(("removed", "chat.cancel"), kinds)

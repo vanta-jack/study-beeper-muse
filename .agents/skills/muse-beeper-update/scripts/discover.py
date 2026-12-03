@@ -18,7 +18,7 @@ Defaults come from the repo-root .env (see .env.example): CHROME_CDP, BEEPER_TOK
 MUSE_EMAIL, BEEPER_EMAIL.
 Exit code: 0 no drift, 1 drift found, 2 nothing could be checked.
 """
-import argparse, filecmp, glob, json, os, re, subprocess, sys, urllib.parse, urllib.request
+import argparse, filecmp, glob, json, os, re, shutil, subprocess, sys, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -76,6 +76,8 @@ def step_chunks(a):
     lst = os.path.join(a.work, "js-chunk-urls.txt")
     open(lst, "w").write("\n".join(urls) + "\n")
     out = os.path.join(a.work, "js-chunks")
+    shutil.rmtree(out, ignore_errors=True)  # a chunk dropped by a newer bundle must not linger here
+    os.makedirs(out, exist_ok=True)
     subprocess.run(["bash", os.path.join(ANALYSIS, "fetch_js_chunks.sh"), lst, out], check=True,
                    stdout=subprocess.DEVNULL)
     new = set(urls)
@@ -88,10 +90,10 @@ def load_routes(lines):
     return {r["method"]: r for r in (json.loads(l) for l in lines if l.strip())}
 
 
-def step_routes(chunks):
+def step_routes(chunks, work):
     out = subprocess.run([sys.executable, os.path.join(ANALYSIS, "grep_rpc_routes.py"), chunks],
                          capture_output=True, text=True, check=True).stdout
-    open(os.path.join(chunks, "..", "rpc-routes.jsonl"), "w").write(out)
+    open(os.path.join(work, "rpc-routes.jsonl"), "w").write(out)
     new, old = load_routes(out.splitlines()), load_routes(open(os.path.join(STUDY, "rpc-routes.jsonl")))
     if not new:
         check("routes", "fail", "route regex matched nothing: the bundle format changed, update grep_rpc_routes.py")
@@ -111,8 +113,9 @@ def step_routes(chunks):
     check("routes", "ok", f"{len(new)} routes (baseline table {len(old)})")
 
 
-def step_protos(chunks):
-    out = os.path.join(chunks, "..", "proto")
+def step_protos(chunks, work):
+    out = os.path.join(work, "proto")
+    shutil.rmtree(out, ignore_errors=True)
     subprocess.run([sys.executable, os.path.join(ANALYSIS, "extract_protos.py"), chunks, out], check=True,
                    stdout=subprocess.DEVNULL)
     new = {os.path.basename(p) for p in glob.glob(os.path.join(out, "*.desc"))}
@@ -157,6 +160,13 @@ def step_beeper(token_file):
     try:
         mxid = get("https://matrix.beeper.com/_matrix/client/v3/account/whoami")["user_id"]
         flows = get(b["provision_base"] + "/login/flows?user_id=" + urllib.parse.quote(mxid)).get("flows", [])
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403):  # credential problem, not protocol drift
+            check("beeper", "skip", f"token rejected (HTTP {e.code})")
+            return
+        check("beeper", "fail", f"HTTP {e.code} from the bridge provisioning API")
+        drift("beeper", "provisioning endpoint moved", status=e.code)
+        return
     except Exception as e:
         check("beeper", "skip", f"{type(e).__name__}: {e}")
         return
@@ -180,8 +190,8 @@ def main():
 
     chunks = step_chunks(a)
     if chunks:
-        step_routes(chunks)
-        step_protos(chunks)
+        step_routes(chunks, a.work)
+        step_protos(chunks, a.work)
         step_probes(chunks)
     if a.beeper_token_file and os.path.exists(os.path.expanduser(a.beeper_token_file)):
         step_beeper(a.beeper_token_file)
