@@ -265,7 +265,7 @@ interface ChannelAdapter {
   renderApproval(channelCtx, approval)     -> prompt_ref   // interactive buttons
   resolveApproval(prompt_ref, decision)    -> void         // replace buttons with decided state
 
-  // 5. Onboarding (user-owned accounts only)
+  // 5. Onboarding
   promptEmail(user_id)                     -> email
   promptOtp(user_id)                       -> code_6digit
 }

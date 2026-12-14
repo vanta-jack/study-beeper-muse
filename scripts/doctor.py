@@ -34,9 +34,9 @@ def main():
     env = os.path.exists(os.path.join(ROOT, ".env"))
     line(env, ".env", "present" if env else "missing", "AGENT cp .env.example .env")
     line(bool(CFG.get("MUSE_EMAIL")), "MUSE_EMAIL", "set" if CFG.get("MUSE_EMAIL") else "empty",
-         "HUMAN give the MUSE_EMAIL of an account you own; the agent writes it to .env")
+         "HUMAN provide MUSE_EMAIL; the agent writes it to .env")
     line(bool(CFG.get("BEEPER_EMAIL")), "BEEPER_EMAIL", "set" if CFG.get("BEEPER_EMAIL") else "empty",
-         "HUMAN give the BEEPER_EMAIL of an account you own; the agent writes it to .env  (optional)")
+         "HUMAN provide BEEPER_EMAIL; the agent writes it to .env  (optional)")
 
     cdp = CFG["CHROME_CDP"]
     try:
