@@ -106,17 +106,6 @@ python .agents/skills/muse-beeper-verify/scripts/verify.py          # exit 0 = w
 python .agents/skills/muse-beeper-update/scripts/discover.py        # exit 0 = no drift
 ```
 
-## Agent benchmarks
-
-Blind single-sentence drift-update evaluations against the `2026-12-03` baseline (full methodology,
-rubric, and per-run details in [`docs/evals/`](docs/evals/README.md)):
-
-| Date | Agent / Model | Active Time | Score | Details |
-| --- | --- | --- | --- | --- |
-| 2026-12-14 | Devin (`Normal → Fast`) | 101s | **98/100 (A+)** | [`2026-12-14-devin-fast.md`](docs/evals/2026-12-14-devin-fast.md) |
-| 2026-12-14 | Antigravity (`Gemini 4 Hydrogen Low`, Run 1 pre-PR #3) | 49s | **62/100 (Incomplete)** | [`2026-12-14-antigravity-gemini-4-hydrogen-low-run1.md`](docs/evals/2026-12-14-antigravity-gemini-4-hydrogen-low-run1.md) |
-| 2026-12-14 | Antigravity (`Gemini 4 Hydrogen Low`, Run 2 post-PR #3) | 115s | **92/100 (A-)** | [`2026-12-14-antigravity-gemini-4-hydrogen-low-run2.md`](docs/evals/2026-12-14-antigravity-gemini-4-hydrogen-low-run2.md) |
-
 ## Re-running the research pipeline
 
 1. Sign in to muse.ai in Chrome (CDP on `:29229`) and run `scripts/capture/cdplog.py <cdp> <out> --reload` to record traffic (`--reload` reopens sockets that were already connected).
