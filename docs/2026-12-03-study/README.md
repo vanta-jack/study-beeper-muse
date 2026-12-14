@@ -11,6 +11,8 @@ section of `protocol-findings.md` sketches what any such port would have to reim
 | [`client-verification.md`](client-verification.md) | What `client/list_sessions.py` actually did against a live account, stage by stage, and what is still unimplemented |
 | [`protocol-baseline.json`](protocol-baseline.json) | Machine-readable invariants the client depends on; asserted by `muse-beeper-verify`, diffed by `muse-beeper-update` |
 | [`rpc-routes.jsonl`](rpc-routes.jsonl) | 457 HTTP-over-Noise routes extracted from the web bundle (431 on 2026-12-03, 26 added by 2026-12-14) (`method`, `httpMethod`, `path`, `service`, `streamMode`) |
+| [`universal-spec.md`](universal-spec.md) | Transport-agnostic Muse bridge specification & schematic (auth, Noise/NDJSON wire protocol, core RPC & event contract, channel adapter interface) |
+| [`slack-port-schematic.md`](slack-port-schematic.md) | Concrete Slack adapter schematic built on `universal-spec.md` (DM/thread side-chat mapping, debounced streaming, Block Kit HITL approvals, onboarding & storage) |
 
 ## Summary of findings
 
