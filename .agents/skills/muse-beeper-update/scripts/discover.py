@@ -18,7 +18,7 @@ Defaults come from the repo-root .env (see .env.example): CHROME_CDP, BEEPER_TOK
 MUSE_EMAIL, BEEPER_EMAIL.
 Exit code: 0 no drift, 1 drift found, 2 nothing could be checked.
 """
-import argparse, filecmp, glob, json, os, re, shutil, subprocess, sys, urllib.error, urllib.parse, urllib.request
+import argparse, concurrent.futures, filecmp, glob, json, os, re, shutil, subprocess, sys, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -29,6 +29,7 @@ STUDY = os.path.join(ROOT, "docs", "2026-12-03-study")
 BASELINE = json.load(open(os.path.join(STUDY, "protocol-baseline.json")))
 ANALYSIS = os.path.join(ROOT, "scripts", "analysis")
 CHUNK_URL = re.compile(r"^https://muse\.ai/_next/[A-Za-z0-9._/@-]+\.js$")
+CHUNK_REF = re.compile(r"(?:/_next/|static/)[A-Za-z0-9._/@-]+\.js")
 
 report = {"checks": {}, "drift": []}
 
@@ -57,14 +58,16 @@ def severity(area, what, **kw):
     return "breaking"
 
 
-def recommend(items):
+def recommend(items, incomplete=False):
     sev = {i["severity"] for i in items}
     broken_areas = {i["area"] for i in items if i["severity"] == "breaking"}
     if "model" in sev or len(broken_areas) >= 3:
         return "rebuild"
     if "breaking" in sev:
         return "patch"
-    return "record" if items else "none"
+    if items:
+        return "record"
+    return "incomplete" if incomplete else "none"
 
 
 def drift(area, what, **kw):
@@ -93,18 +96,78 @@ def list_chunks(cdp):
     return asyncio.run(run())
 
 
+def extract_chunk_urls(text):
+    urls = set()
+    for m in CHUNK_REF.findall(text):
+        path = m if m.startswith("/_next/") else "/_next/" + m
+        u = "https://muse.ai" + path
+        if CHUNK_URL.match(u):
+            urls.add(u)
+    return urls
+
+
+def list_chunks_http(cookies_file=None):
+    hdrs = {"User-Agent": "Mozilla/5.0"}
+    if cookies_file and os.path.exists(os.path.expanduser(cookies_file)):
+        try:
+            cookies = json.load(open(os.path.expanduser(cookies_file)))
+            pairs = [f"{c['name']}={c['value']}" for c in cookies if "muse.ai" in c.get("domain", "")]
+            if pairs:
+                hdrs["Cookie"] = "; ".join(pairs)
+        except Exception:
+            pass
+
+    def fetch(url):
+        req = urllib.request.Request(url, headers=hdrs)
+        return urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")
+
+    html = fetch("https://muse.ai/")
+    seen = extract_chunk_urls(html)
+    frontier = set(seen)
+    visited = set()
+    # One hop from HTML entry chunks covers lazy Turbopack/Next.js chunks (including proto descriptors)
+    for _ in range(1):
+        batch = sorted(frontier - visited)
+        if not batch:
+            break
+        visited.update(batch)
+        next_frontier = set()
+        with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+            futs = [pool.submit(fetch, u) for u in batch]
+            for fut in concurrent.futures.as_completed(futs):
+                try:
+                    found = extract_chunk_urls(fut.result())
+                except Exception:
+                    continue
+                new_urls = found - seen
+                seen.update(new_urls)
+                next_frontier.update(new_urls)
+        frontier = next_frontier
+    return sorted(seen)
+
+
 def step_chunks(a):
     if a.chunks:
         n = len(glob.glob(os.path.join(a.chunks, "*.js")))
         check("chunks", "ok" if n else "skip", f"{n} chunks from {a.chunks}")
         return a.chunks if n else None
+    source = "cdp"
+    urls = None
+    cdp_err = None
     try:
         urls = list_chunks(a.cdp)
     except Exception as e:
-        check("chunks", "skip", f"CDP {a.cdp} unavailable ({type(e).__name__}); pass --chunks or sign in to muse.ai in Chrome")
-        return None
+        cdp_err = type(e).__name__
     if not urls:
-        check("chunks", "skip", "no signed-in muse.ai tab found over CDP")
+        try:
+            urls = list_chunks_http(a.cookies)
+            source = "http"
+        except Exception as e:
+            detail = f"CDP {a.cdp} unavailable ({cdp_err or 'no muse.ai tab'}) and HTTP fallback failed ({type(e).__name__}); pass --chunks"
+            check("chunks", "skip", detail)
+            return None
+    if not urls:
+        check("chunks", "skip", f"no muse.ai JS chunks found over CDP ({a.cdp}) or HTTP")
         return None
     urls = sorted({u.split("?")[0] for u in urls if CHUNK_URL.match(u.split("?")[0])})
     old = {l.strip() for l in open(os.path.join(ANALYSIS, "js-chunk-urls.txt")) if CHUNK_URL.match(l.strip())}
@@ -116,8 +179,8 @@ def step_chunks(a):
     subprocess.run(["bash", os.path.join(ANALYSIS, "fetch_js_chunks.sh"), lst, out], check=True,
                    stdout=subprocess.DEVNULL)
     new = set(urls)
-    report["chunk_urls"] = {"added": len(new - old), "removed": len(old - new), "total": len(new)}
-    check("chunks", "ok", f"{len(new)} chunks ({len(new - old)} new hashes vs js-chunk-urls.txt)")
+    report["chunk_urls"] = {"added": len(new - old), "removed": len(old - new), "total": len(new), "source": source}
+    check("chunks", "ok", f"{len(new)} chunks via {source} ({len(new - old)} new hashes vs js-chunk-urls.txt)")
     return out
 
 
@@ -227,7 +290,8 @@ def step_beeper(token_file):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cdp", default=CFG["CHROME_CDP"])
-    ap.add_argument("--chunks", help="use an existing directory of muse.ai JS chunks instead of CDP")
+    ap.add_argument("--chunks", help="use an existing directory of muse.ai JS chunks instead of CDP/HTTP")
+    ap.add_argument("--cookies", default=path_of(CFG, "MUSE_COOKIES"))
     ap.add_argument("--beeper-token-file", default=path_of(CFG, "BEEPER_TOKEN_FILE"))
     ap.add_argument("--work", default=os.path.join(ROOT, ".drift"))
     ap.add_argument("--report")
@@ -244,7 +308,8 @@ def main():
     else:
         check("beeper", "skip", "no Beeper token file (BEEPER_TOKEN_FILE / --beeper-token-file)")
 
-    report["recommendation"] = recommend(report["drift"])
+    incomplete = report["checks"].get("chunks", {}).get("status") == "skip"
+    report["recommendation"] = recommend(report["drift"], incomplete=incomplete)
     report["baseline_captured"] = BASELINE["captured"]
     report["accounts"] = {"muse_email": CFG.get("MUSE_EMAIL"), "beeper_email": CFG.get("BEEPER_EMAIL")}
     json.dump(report, open(a.report or os.path.join(a.work, "report.json"), "w"), indent=2)
@@ -254,7 +319,9 @@ def main():
     if report["drift"]:
         print("NEXT: stop for explicit human confirmation before any patch or rebuild "
               "(present the drift, your findings and the proposed plan; see SKILL.md section 3)")
-    if not ran:
+    elif incomplete:
+        print("NEXT: bundle discovery was skipped (incomplete scan); do not conclude no drift until chunks are checked")
+    if not ran or (incomplete and not report["drift"]):
         return 2
     return 1 if report["drift"] else 0
 

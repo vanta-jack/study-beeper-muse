@@ -116,6 +116,8 @@ class Drift(unittest.TestCase):
         add = {"area": "routes", "severity": "additive"}
         brk = lambda a: {"area": a, "severity": "breaking"}
         self.assertEqual(r([]), "none")
+        self.assertEqual(r([], incomplete=True), "incomplete")
+        self.assertEqual(r([add], incomplete=True), "record")
         self.assertEqual(r([add]), "record")
         self.assertEqual(r([add, brk("routes")]), "patch")
         self.assertEqual(r([brk("routes"), brk("protos"), brk("probes")]), "rebuild")
@@ -123,6 +125,12 @@ class Drift(unittest.TestCase):
         self.assertEqual(self.d.severity("probes", "x", probe="noise.protocol"), "model")
         self.assertEqual(self.d.severity("protos", "missing from bundle", file="noise_transport.proto.desc"), "model")
         self.assertEqual(self.d.severity("routes", "baseline route moved", method="sessions.list"), "breaking")
+
+    def test_extract_chunk_urls_handles_html_and_turbopack_refs(self):
+        sample = 'src="/_next/static/chunks/main.js" ["static/immutable/chunks/abc123.js"]'
+        urls = self.d.extract_chunk_urls(sample)
+        self.assertIn("https://muse.ai/_next/static/chunks/main.js", urls)
+        self.assertIn("https://muse.ai/_next/static/immutable/chunks/abc123.js", urls)
 
 
 if __name__ == "__main__":
