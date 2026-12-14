@@ -68,5 +68,5 @@ updated (see `updating-skills`).
 
 | Vendor | Skills | Last Updated Commit | Commit Date | Status |
 | --- | --- | --- | --- | --- |
-| `.agents/` | `muse-beeper-verify`, `muse-beeper-update`, `updating-skills`, `vendor-porting-guide` | `f65405f` | `2026-12-14` | `latest` |
+| `.agents/` | `muse-beeper-verify`, `muse-beeper-update`, `updating-skills`, `vendor-porting-guide` | `bf56bd6` | `2026-12-14` | `latest` |
 | `.devin/` | `muse-beeper-verify`, `muse-beeper-update`, `updating-skills` | `a89ea05` | `2026-12-14` | `latest` |
