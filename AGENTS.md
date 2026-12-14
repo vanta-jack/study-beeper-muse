@@ -71,5 +71,5 @@ updated.
 
 | Vendor | Skills | Last Updated Commit | Commit Date | Status |
 | --- | --- | --- | --- | --- |
-| `.agents/` | `muse-beeper-verify`, `muse-beeper-update`, `vendor-porting-guide` | `pending` | `2026-12-14` | `latest` |
-| `.devin/` | `muse-beeper-verify`, `muse-beeper-update` | `pending` | `2026-12-14` | `latest` |
+| `.agents/` | `muse-beeper-verify`, `muse-beeper-update`, `vendor-porting-guide` | `bb329b5` | `2026-12-14` | `latest` |
+| `.devin/` | `muse-beeper-verify`, `muse-beeper-update` | `bb329b5` | `2026-12-14` | `latest` |
