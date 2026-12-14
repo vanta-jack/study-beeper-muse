@@ -38,5 +38,5 @@ only `AGENTS.md`, `.agents/skills/`, and optional `.<vendor>/skills/`.
 | Date | Agent | Model / Mode | Active Time | Tokens | Score | Details |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-14 | Devin | Normal → Fast | 101s (71s + 30s) | — | **98/100 (A+)** | [`2026-12-14-devin-fast.md`](2026-12-14-devin-fast.md) |
-| 2026-12-14 | Antigravity (`citadel-az`) | Gemini 4 Hydrogen Low (Run 1, pre-PR #3) | 49s | 25,005 | **62/100 (Incomplete)** | [`2026-12-14-antigravity-gemini-4-hydrogen-low.md`](2026-12-14-antigravity-gemini-4-hydrogen-low.md) |
-| 2026-12-14 | Antigravity (`citadel-az`) | Gemini 4 Hydrogen Low (Run 2, post-PR #3) | 115s (54s + 61s) | 57,385 | **92/100 (A-)** | [`2026-12-14-antigravity-gemini-4-hydrogen-low.md`](2026-12-14-antigravity-gemini-4-hydrogen-low.md) |
+| 2026-12-14 | Antigravity (`citadel-az`) | Gemini 4 Hydrogen Low (Run 1, pre-PR #3) | 49s | 25,005 | **62/100 (Incomplete)** | [`2026-12-14-antigravity-gemini-4-hydrogen-low-run1.md`](2026-12-14-antigravity-gemini-4-hydrogen-low-run1.md) |
+| 2026-12-14 | Antigravity (`citadel-az`) | Gemini 4 Hydrogen Low (Run 2, post-PR #3) | 115s (54s + 61s) | 57,385 | **92/100 (A-)** | [`2026-12-14-antigravity-gemini-4-hydrogen-low-run2.md`](2026-12-14-antigravity-gemini-4-hydrogen-low-run2.md) |

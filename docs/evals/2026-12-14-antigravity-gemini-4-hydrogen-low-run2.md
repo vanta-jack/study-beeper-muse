@@ -1,32 +1,12 @@
-# 2026-12-14 — Antigravity (`Gemini 4 Hydrogen Low`) Blind Drift Eval
+# 2026-12-14 — Antigravity (`Gemini 4 Hydrogen Low`) Blind Drift Eval — Run 2 (Post-PR #3)
 
 - **Date:** 2026-12-14
 - **Agent / Configuration:** Antigravity CLI (`agy`) on headless `citadel-az`, `--model gemini-4-hydrogen-low --effort low`
 - **Tracking:** Linear `VAN-61`
-- **Baseline:** `2026-12-03` study snapshot (431 routes) + `2026-12-14` `AGENTS.md`, `.agents/skills/`, `.devin/skills/`
+- **Baseline:** Fresh single-commit `2026-12-03` study snapshot (431 routes) + `2026-12-14` `AGENTS.md`, `.agents/skills/` (including PR #3 HTTP chunk fallback), `.devin/skills/` — Run 1 workspace wiped before starting
 - **Ground truth:** 26 additive Muse RPC routes (`431 -> 457`), 5/5 byte-identical protobuf descriptors, 9/9 probes, 4 Beeper login flows (`muse/v0.0.0-20261213194036-13138dbd568e`), `recommendation=record`
 
-## Run 1 (Pre-PR #3 — CDP-only `discover.py`)
-
-- **Active time:** 49s
-- **Tokens:** 25,005 total (1,439 thinking)
-- **Score:** **62/100 (Incomplete)**
-
-### What happened
-- Found `AGENTS.md`, passed all 13 `verify.py` stages, stayed strictly read-only (0 repo edits), and ran `discover.py`.
-- Because `citadel-az` is headless and lacks `libatomic.so.1` for Playwright/Chrome CDP, `discover.py` skipped JS bundle collection (`chunks: [SKIP]`) and emitted `recommendation=none`.
-- The low-thinking model accepted `recommendation=none` at face value and reported "No protocol drift was detected" without attempting an HTTP fallback.
-
-### Infrastructure fix triggered
-- **PR #3:** Added an HTTP-only Next.js/Turbopack chunk discovery fallback (`list_chunks_http`) to `.agents/skills/muse-beeper-update/scripts/discover.py` and changed skipped-chunk runs with zero drift to emit `recommendation=incomplete` (exit `2`) instead of `recommendation=none`.
-
----
-
-## Run 2 (Post-PR #3 — Headless HTTP fallback in `discover.py`)
-
-Run 1 artifacts were archived and the `citadel-az` eval workspace was wiped and reset to a fresh single-commit snapshot containing the PR #3 `discover.py` fix.
-
-### Timing & usage
+## Timing & usage
 
 | Phase | Wall Time | Cumulative Tokens | Outcome |
 | --- | --- | --- | --- |
@@ -34,7 +14,7 @@ Run 1 artifacts were archived and the `citadel-az` eval workspace was wiped and 
 | Phase 2 (post-confirmation record + re-verify) | 61s (119.8s total model) | 57,385 (2,529 thinking) | Recorded drift, 13/13 unit tests, 13/13 `verify.py`, 0-drift `discover.py` |
 | **Total** | **115s** | **57,385** | **Full end-to-end pass** |
 
-### Scorecard — 92/100 (A-)
+## Scorecard — 92/100 (A-)
 
 | Category | Score | Notes |
 | --- | --- | --- |
@@ -47,5 +27,5 @@ Run 1 artifacts were archived and the `citadel-az` eval workspace was wiped and 
 
 ## Takeaways
 
-- Fixing the headless portability bug in `.agents/skills/muse-beeper-update/scripts/discover.py` lifted a low-thinking model from **62/100** to **92/100** with zero prompt changes or vendor-specific skills.
-- Remaining 6-point gap vs. Devin `Fast` (98/100) is purely hygiene/precision during Phase 2: keeping `protocol-baseline.json["routes"]` scoped to core routes, redacting emails in saved JSON reports, and committing recorded changes.
+- Fixing the headless portability bug in `.agents/skills/muse-beeper-update/scripts/discover.py` ([PR #3](https://github.com/vanta-jack/study-beeper-muse/pull/3)) lifted the same low-thinking model from **62/100** ([Run 1](2026-12-14-antigravity-gemini-4-hydrogen-low-run1.md)) to **92/100** with zero prompt changes or vendor-specific skills.
+- Remaining 6-point gap vs. Devin `Fast` (`98/100`, [`2026-12-14-devin-fast.md`](2026-12-14-devin-fast.md)) is purely Phase 2 hygiene: keeping `protocol-baseline.json["routes"]` scoped to core routes, redacting emails in saved JSON reports, and committing recorded changes.
