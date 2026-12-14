@@ -1,6 +1,6 @@
 # Muse (Hatch) client protocol — reverse-engineering findings
 
-Source: muse.ai post-login JavaScript bundle + captured traffic on a user-owned
+Source: muse.ai post-login JavaScript bundle + captured traffic on a test
 account. All tokens/cookies/IDs redacted. Captured 2026-12-03.
 
 ## 1. Big picture

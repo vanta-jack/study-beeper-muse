@@ -29,7 +29,7 @@ new vendor folder, see `.agents/skills/vendor-porting-guide/SKILL.md`.
    `.agents/skills/*/scripts/` and `scripts/`. Vendor skills wrap tool/ergonomics guidance around
    the shared scripts.
 5. **Preserve core invariants.** Never weaken verification checks, bypass the mandatory human
-   confirmation gate in `muse-beeper-update`, persist secrets, or use non-user-owned accounts.
+   confirmation gate in `muse-beeper-update`, or persist secrets.
 6. **Keep `AGENTS.md` in sync.** Every skill edit updates the **Skill Registry** table in
    `AGENTS.md`.
 

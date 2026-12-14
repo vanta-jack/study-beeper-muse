@@ -41,7 +41,7 @@ written from scratch in isolation:
 4. Layer only the vendor-native ergonomics on top (exact tool names, secret-handling flow, browser
    automation quirks, VM defaults). Preserve every ground rule from `AGENTS.md` and the canonical
    skill (read-only verification, mandatory human confirmation gate before any patch/rebuild/record,
-   user-owned accounts only, secrets outside git).
+   secrets outside git).
 
 ## 3. Ongoing updates, upstreaming, and the Skill Registry
 

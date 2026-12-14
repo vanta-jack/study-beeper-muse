@@ -22,7 +22,7 @@ Read-only toward the accounts: no messages, no side-chat changes, no approvals. 
 
 From the repo-root `.env` (copy `.env.example`): `MUSE_EMAIL`, `BEEPER_EMAIL`, `CHROME_CDP`,
 `MUSE_COOKIES`, `BEEPER_TOKEN_FILE`. Sign-in OTPs go to those mailboxes; ask the human to relay
-them. Use only accounts the human owns or controls.
+them.
 
 ## 1. Produce the drift report
 

@@ -1,6 +1,6 @@
 # Client verification
 
-## Verified live (2026-12-03, user-owned test account)
+## Verified live (2026-12-03, test account)
 
 `python client/list_sessions.py` completed every stage against production:
 
@@ -24,7 +24,7 @@ Notes:
 - The VM presented a "standard" msg2 payload (no RV challenge), so msg3 carries no credentials.
 - The client does **not** verify the SEV-SNP attestation in msg2. The web client does.
 
-## Re-verified live (2026-12-14, second user-owned test account)
+## Re-verified live (2026-12-14, second test account)
 
 `muse-beeper-verify` passed every stage against production on a different Muse account, with no
 code changes: auth check 200 `validated`, VM wake `wake_requested`, gateway token + notary token,
