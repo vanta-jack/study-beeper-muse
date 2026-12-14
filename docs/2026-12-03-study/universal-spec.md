@@ -273,7 +273,7 @@ interface ChannelAdapter {
 
 ### Cross-Channel Mapping Summary
 
-| Concept | Beeper / Matrix (observed) | Slack (see `slack-port-schematic.md`) | Telegram |
+| Concept | Beeper / Matrix (observed) | Slack | Telegram |
 | --- | --- | --- | --- |
 | Main chat | DM portal room (`primary:<hash>`) | App DM / Assistant thread | Private DM or General topic |
 | Side chats | Separate portal rooms in Space | DM threads (or private channels) | Forum topics in private supergroup |
