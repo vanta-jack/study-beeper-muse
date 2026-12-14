@@ -37,16 +37,17 @@ class SkillFormat(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(directory, "agents", "openai.yaml")))
 
     def test_skills_follow_agent_skills_spec(self):
-        for name in ("muse-beeper-verify", "muse-beeper-update", "vendor-porting-guide"):
+        for name in ("muse-beeper-verify", "muse-beeper-update", "updating-skills", "vendor-porting-guide"):
             self._check_skill(os.path.join(SKILLS, name), name, require_openai_yaml=True)
 
     def test_devin_vendor_skills_follow_spec(self):
         devin_skills = os.path.join(ROOT, ".devin", "skills")
-        for name in ("muse-beeper-verify", "muse-beeper-update"):
+        for name in ("muse-beeper-verify", "muse-beeper-update", "updating-skills"):
             self._check_skill(os.path.join(devin_skills, name), name, require_openai_yaml=False)
 
     def test_agents_md_skill_registry_lists_vendors(self):
         text = open(os.path.join(ROOT, "AGENTS.md")).read()
+        self.assertIn("updating-skills", text)
         self.assertIn("vendor-porting-guide", text)
         self.assertIn("## Skill Registry", text)
         self.assertIn("| `.agents/` |", text)

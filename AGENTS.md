@@ -15,7 +15,8 @@ the evidence is in `docs/<date>-study/` and `traces/<date>-study/`. Ports to oth
 | --- | --- |
 | "Does the known workflow still work?" | `.agents/skills/muse-beeper-verify` |
 | verify failed, Muse/Beeper shipped an update, or "has anything changed?" | `.agents/skills/muse-beeper-update` |
-| Porting or syncing a vendor-specific `.<vendor>/skills/` layer | `.agents/skills/vendor-porting-guide` |
+| Updating any skill (`.agents/skills/` or `.<vendor>/skills/`) or upstreaming changes | `.agents/skills/updating-skills` |
+| Porting or initializing a new vendor-specific `.<vendor>/skills/` layer | `.agents/skills/vendor-porting-guide` |
 
 Verify never fixes anything. Update proposes whether to **patch** the current client or **rebuild**
 from a fresh capture, following its "Patch or rebuild" rules rather than the path of least
@@ -53,23 +54,21 @@ Never use purchased, resold or shared accounts, or accounts the human does not c
 - Keep reported, implemented and verified behavior separate in every doc you touch.
 - When a run changes the picture, update `WORKING-THEORY.md` and bump its `last-update` and `commit`.
 
-## Vendor playbooks & porting
+## Vendor playbooks & skill updates
 
-`.agents/skills/` is the canonical, vendor-agnostic playbook. Start there. If your agent runtime
-runs `.agents/skills/` reliably as-is, do not create a `.<vendor>/` folder.
-
-When vendor-native tools or runtime conventions give more consistent outcomes, initialize
-`.<vendor>/skills/` from `.agents/skills/` by following
-[`.agents/skills/vendor-porting-guide/SKILL.md`](.agents/skills/vendor-porting-guide/SKILL.md).
-A vendor may iterate on its own `.<vendor>/skills/` while stabilizing drift; once the human
-greenlights the stabilized changes, upstream the proven improvement back into `.agents/skills/`.
+- **Canonical baseline:** `.agents/skills/` (vendor-agnostic). Only create a `.<vendor>/skills/`
+  layer when vendor-native tools give more consistent outcomes.
+- **Updating skills (principles & playbook):** follow
+  [`.agents/skills/updating-skills/SKILL.md`](.agents/skills/updating-skills/SKILL.md).
+- **Porting a new vendor:** follow
+  [`.agents/skills/vendor-porting-guide/SKILL.md`](.agents/skills/vendor-porting-guide/SKILL.md).
 
 ## Skill Registry
 
 Maintain this table whenever any skill under `.agents/skills/` or `.<vendor>/skills/` is added or
-updated.
+updated (see `updating-skills`).
 
 | Vendor | Skills | Last Updated Commit | Commit Date | Status |
 | --- | --- | --- | --- | --- |
-| `.agents/` | `muse-beeper-verify`, `muse-beeper-update`, `vendor-porting-guide` | `bb329b5` | `2026-12-14` | `latest` |
-| `.devin/` | `muse-beeper-verify`, `muse-beeper-update` | `bb329b5` | `2026-12-14` | `latest` |
+| `.agents/` | `muse-beeper-verify`, `muse-beeper-update`, `updating-skills`, `vendor-porting-guide` | `pending` | `2026-12-14` | `latest` |
+| `.devin/` | `muse-beeper-verify`, `muse-beeper-update`, `updating-skills` | `pending` | `2026-12-14` | `latest` |

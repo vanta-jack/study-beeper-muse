@@ -1,0 +1,6 @@
+interface:
+  display_name: "Updating repository skills"
+  short_description: "Principles and playbook for updating .agents/skills/ and .<vendor>/skills/, upstreaming proven changes, and maintaining the AGENTS.md Skill Registry."
+  default_prompt: "Use $updating-skills to update the repository's skills, upstream proven vendor improvements to .agents/skills/ after confirmation, and refresh the AGENTS.md Skill Registry."
+policy:
+  allow_implicit_invocation: false

@@ -43,33 +43,9 @@ written from scratch in isolation:
    skill (read-only verification, mandatory human confirmation gate before any patch/rebuild/record,
    user-owned accounts only, secrets outside git).
 
-## 3. Innovate first, upstream after greenlight
+## 3. Ongoing updates, upstreaming, and the Skill Registry
 
-When the status quo shifts (protocol drift, new auth gate, broken tooling) and you are operating
-through a vendor-specific skill:
-
-1. **Stabilize in `.<vendor>/skills/` first.** You may iterate on your vendor skill freely while
-   investigating and stabilizing the drift. You are under **no obligation** to edit
-   `.agents/skills/` mid-flight.
-2. **Wait for human greenlight.** Present the drift report, findings, and proposed changes per
-   `muse-beeper-update` section 3.
-3. **Upstream proven improvements to `.agents/skills/`.** Once the human greenlights the stabilized
-   changes to `study-beeper-muse`, strip out vendor-only tool names and port the proven workflow
-   improvement back into `.agents/skills/` so `.agents/skills/` stays the freshest baseline for
-   every other vendor.
-
-## 4. Maintain the Skill Registry in `AGENTS.md`
-
-Whenever **any** skill is added or modified — whether in `.agents/skills/` or in any
-`.<vendor>/skills/` — the agent making the change must update the **Skill Registry** table in
-`AGENTS.md`:
-
-| Vendor | Skills | Last Updated Commit | Commit Date | Status |
-| --- | --- | --- | --- | --- |
-| `.agents/` | `muse-beeper-verify`, `muse-beeper-update`, `vendor-porting-guide` | `<short-sha>` | `YYYY-MM-DD` | `latest` |
-| `.<vendor>/` | `<comma-separated skill names>` | `<short-sha>` | `YYYY-MM-DD` | `latest` / `ahead-unmerged` / `behind` |
-
-- `latest`: in sync with the canonical `.agents/skills/` baseline.
-- `ahead-unmerged`: vendor skill has an in-flight innovation awaiting human greenlight before
-  upstreaming to `.agents/skills/`.
-- `behind`: `.agents/skills/` advanced since this vendor skill was last synced.
+Once `.<vendor>/skills/` is initialized, follow
+[`.agents/skills/updating-skills/SKILL.md`](../updating-skills/SKILL.md) for all subsequent skill
+updates, post-greenlight upstreaming back to `.agents/skills/`, and maintaining the **Skill
+Registry** table in `AGENTS.md`.

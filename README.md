@@ -88,7 +88,8 @@ human greenlight.
 | --- | --- | --- |
 | `muse-beeper-verify` | Does the documented workflow still work, assuming the protocol is unchanged? Pass/fail per stage: cookies → auth → VM wake → gateway token → Noise handshake → framing → session list, plus Beeper's bridge login flows | `scripts/verify.py` |
 | `muse-beeper-update` | Did Muse or Beeper change? Re-derives routes, protobuf descriptors and protocol invariants from a fresh bundle, diffs them against `docs/2026-12-03-study/protocol-baseline.json`, and guides updating the client and the verify workflow | `scripts/discover.py` |
-| `vendor-porting-guide` | How should a vendor stay on `.agents/skills/` vs. initialize `.<vendor>/skills/`, upstream proven changes, and maintain the `AGENTS.md` Skill Registry? | `SKILL.md` |
+| `updating-skills` | Principles and playbook for updating `.agents/skills/` and `.<vendor>/skills/`, upstreaming proven changes after greenlight, and maintaining the `AGENTS.md` Skill Registry | `SKILL.md` |
+| `vendor-porting-guide` | How should a vendor stay on `.agents/skills/` vs. initialize `.<vendor>/skills/`? | `SKILL.md` |
 
 On a fresh VM, start with `bash scripts/setup/bootstrap_vm.sh` and `python scripts/doctor.py`;
 [`AGENTS.md`](AGENTS.md) lists what an agent can do alone and what needs the human (OTPs, sign-ins).
