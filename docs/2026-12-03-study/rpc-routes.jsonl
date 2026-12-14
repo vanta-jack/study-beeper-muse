@@ -12,6 +12,9 @@
 {"method": "api_key_auth.callback", "httpMethod": "POST", "path": "/api_key_auth/callback", "service": "authd", "noiseOnly": false, "streamMode": null}
 {"method": "appeals.packet", "httpMethod": "GET", "path": "/api/safety-appeals/file", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "appeals.submit", "httpMethod": "POST", "path": "/api/safety-appeals", "service": "daemon", "noiseOnly": true, "streamMode": null}
+{"method": "appointments.details", "httpMethod": "GET", "path": "/api/appointments/details", "service": "daemon", "noiseOnly": true, "streamMode": null}
+{"method": "appointments.events", "httpMethod": "POST", "path": "/api/appointments/events", "service": "daemon", "noiseOnly": true, "streamMode": null}
+{"method": "appointments.results", "httpMethod": "GET", "path": "/api/appointments/results", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "artifacts.fetch_url", "httpMethod": "GET", "path": "/artifacts/fetch_url", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "artifacts.list", "httpMethod": "GET", "path": "/api/artifacts", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "artifacts.participation.get", "httpMethod": "GET", "path": "/api/artifacts/participation", "service": "daemon", "noiseOnly": true, "streamMode": null}
@@ -49,6 +52,7 @@
 {"method": "browser_task.release", "httpMethod": "POST", "path": "/api/browser-task/{task_id}/release", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "browser_task.stop", "httpMethod": "POST", "path": "/api/browser-task/{task_id}/stop", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "browser_task.takeover", "httpMethod": "POST", "path": "/api/browser-task/{task_id}/takeover", "service": "daemon", "noiseOnly": false, "streamMode": null}
+{"method": "browser_task.takeover_attempt", "httpMethod": "POST", "path": "/api/browser-task/{task_id}/takeover-attempt", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "browser_task.viewer", "httpMethod": "PATCH", "path": "/api/browser-task/{task_id}/viewer", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "bug_report_logs.create", "httpMethod": "POST", "path": "/api/debug/bug-report-logs", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "bug_report_logs.download", "httpMethod": "GET", "path": "/api/debug/bug-report-logs/{file_id}", "service": "daemon", "noiseOnly": true, "streamMode": null}
@@ -96,6 +100,7 @@
 {"method": "connectors.reconnect", "httpMethod": "POST", "path": "/connectors/{id}/reconnect", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "connectors.scope_link", "httpMethod": "POST", "path": "/connectors/{id}/scopes/{method}/link", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "connectors.scope_status", "httpMethod": "POST", "path": "/connectors/{id}/scopes/{method}/status", "service": "daemon", "noiseOnly": false, "streamMode": null}
+{"method": "connectors.webhook_registration", "httpMethod": "GET", "path": "/connectors/{id}/webhooks/registration", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "connectors.webhook_setup_cancel", "httpMethod": "POST", "path": "/connectors/{id}/webhooks/setups/{binding_id}/cancel", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "connectors.webhook_setup_retry", "httpMethod": "POST", "path": "/connectors/{id}/webhooks/setups/{binding_id}/retry", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "connectors.webhook_setup_start", "httpMethod": "POST", "path": "/connectors/{id}/webhooks/{source_id}/setup", "service": "daemon", "noiseOnly": false, "streamMode": null}
@@ -156,6 +161,7 @@
 {"method": "email.settings.update", "httpMethod": "PATCH", "path": "/api/email/settings", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "email.threads.get", "httpMethod": "GET", "path": "/api/email/threads/{thread_id}", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "email.threads.list", "httpMethod": "GET", "path": "/api/email/threads", "service": "daemon", "noiseOnly": true, "streamMode": null}
+{"method": "experiences.availability", "httpMethod": "GET", "path": "/api/experiences/availability", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "feed.infinite", "httpMethod": "GET", "path": "/api/feed/infinite", "service": "daemon", "noiseOnly": true, "streamMode": "records"}
 {"method": "feed.list", "httpMethod": "GET", "path": "/api/feed", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "feed.prompt.get", "httpMethod": "GET", "path": "/api/feed/prompt", "service": "daemon", "noiseOnly": false, "streamMode": null}
@@ -209,6 +215,11 @@
 {"method": "invite.badge.get", "httpMethod": "GET", "path": "/api/invite/badge", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "invite.badge.seen", "httpMethod": "POST", "path": "/api/invite/badge/seen", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "link_preview", "httpMethod": "POST", "path": "/api/link-preview", "service": "daemon", "noiseOnly": true, "streamMode": null}
+{"method": "meetings.ask", "httpMethod": "POST", "path": "/api/meetings/{chat_id}/ask", "service": "daemon", "noiseOnly": false, "streamMode": null}
+{"method": "meetings.leave", "httpMethod": "POST", "path": "/api/meetings/{chat_id}/leave", "service": "daemon", "noiseOnly": false, "streamMode": null}
+{"method": "meetings.post", "httpMethod": "POST", "path": "/api/meetings/{chat_id}/post", "service": "daemon", "noiseOnly": false, "streamMode": null}
+{"method": "meetings.transcript", "httpMethod": "GET", "path": "/api/meetings/{chat_id}/transcript", "service": "daemon", "noiseOnly": false, "streamMode": null}
+{"method": "meetings.wrap_up", "httpMethod": "POST", "path": "/api/meetings/{chat_id}/wrap_up", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "memory.consolidate", "httpMethod": "POST", "path": "/memory/consolidate", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "memory.get", "httpMethod": "POST", "path": "/memory/get", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "memory.reindex", "httpMethod": "POST", "path": "/memory/reindex", "service": "daemon", "noiseOnly": false, "streamMode": null}
@@ -217,6 +228,12 @@
 {"method": "messenger_companion.unlock", "httpMethod": "POST", "path": "/api/messenger_companion/unlock", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "model.get", "httpMethod": "GET", "path": "/model", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "model.set", "httpMethod": "POST", "path": "/model", "service": "daemon", "noiseOnly": true, "streamMode": null}
+{"method": "muse_games.cover", "httpMethod": "GET", "path": "/api/game/platform/games/{name}/cover?token={token}", "service": "daemon", "noiseOnly": false, "streamMode": null}
+{"method": "muse_games.host_link.poll", "httpMethod": "GET", "path": "/api/game/platform/host?client={client}&token={token}&wait={wait}", "service": "daemon", "noiseOnly": false, "streamMode": null}
+{"method": "muse_games.host_link.send", "httpMethod": "POST", "path": "/api/game/platform/host?client={client}&token={token}", "service": "daemon", "noiseOnly": false, "streamMode": null}
+{"method": "muse_games.host_status", "httpMethod": "GET", "path": "/api/game/host/status", "service": "daemon", "noiseOnly": false, "streamMode": null}
+{"method": "muse_games.invite_state", "httpMethod": "GET", "path": "/api/game/invites/{share_id}/state", "service": "daemon", "noiseOnly": false, "streamMode": null}
+{"method": "muse_games.playing", "httpMethod": "GET", "path": "/api/games/{slug}/playing", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "navigation.pinned.set", "httpMethod": "POST", "path": "/navigation/pinned/set", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "navigation.recents.touch", "httpMethod": "POST", "path": "/navigation/recents/touch", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "navigation.subscribe", "httpMethod": "POST", "path": "/navigation/subscribe", "service": "daemon", "noiseOnly": true, "streamMode": "subscription"}
@@ -242,6 +259,7 @@
 {"method": "onboarding.tasks", "httpMethod": "GET", "path": "/onboarding/tasks", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "onboarding.variants", "httpMethod": "GET", "path": "/api/onboarding/variants", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "peers.activity.dismiss", "httpMethod": "POST", "path": "/peers/activity/{activity_id}/dismiss", "service": "daemon", "noiseOnly": true, "streamMode": null}
+{"method": "peers.activity.ignore", "httpMethod": "POST", "path": "/peers/activity/{activity_id}/ignore", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "peers.activity.list", "httpMethod": "GET", "path": "/peers/activity", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "peers.avatar", "httpMethod": "GET", "path": "/peers/{muse_id}/avatar/{sha256}", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "peers.connections.connect", "httpMethod": "POST", "path": "/peers/connections/{connection_id}/connect", "service": "daemon", "noiseOnly": true, "streamMode": null}
@@ -250,6 +268,7 @@
 {"method": "peers.connections.list", "httpMethod": "GET", "path": "/peers/connections", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "peers.connections.related", "httpMethod": "GET", "path": "/peers/connections/{connection_id}/related", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "peers.connections.resources", "httpMethod": "GET", "path": "/peers/connections/{connection_id}/resources", "service": "daemon", "noiseOnly": true, "streamMode": null}
+{"method": "peers.connections.share", "httpMethod": "POST", "path": "/peers/connections/{connection_id}/share", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "peers.disconnect", "httpMethod": "DELETE", "path": "/peers/{muse_id}?relationship_generation_id={relationship_generation_id}&relationship_revision={relationship_revision}&relationship_started_at_ms={relationship_started_at_ms}&request_expires_at_ms={request_expires_at_ms}", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "peers.discretion.write", "httpMethod": "POST", "path": "/fs/write", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "peers.inbox.decline", "httpMethod": "POST", "path": "/peers/inbox/decline", "service": "daemon", "noiseOnly": true, "streamMode": null}
@@ -332,6 +351,7 @@
 {"method": "sharing.eligibility", "httpMethod": "GET", "path": "/api/sharing/eligibility", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "sharing.prepare", "httpMethod": "POST", "path": "/api/sharing/prepare", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "sharing.publish", "httpMethod": "POST", "path": "/api/sharing/publish", "service": "daemon", "noiseOnly": true, "streamMode": null}
+{"method": "sharing.seal", "httpMethod": "POST", "path": "/api/sharing/seal", "service": "daemon", "noiseOnly": true, "streamMode": "records"}
 {"method": "shopping.cart", "httpMethod": "GET", "path": "/api/shopping/cart", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "shopping.events", "httpMethod": "POST", "path": "/api/shopping/events", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "shopping.merchant_details", "httpMethod": "GET", "path": "/api/shopping", "service": "daemon", "noiseOnly": false, "streamMode": null}
@@ -410,6 +430,7 @@
 {"method": "voice.custom_voices.rename", "httpMethod": "PATCH", "path": "/api/voice/custom-voices/{saved_voice_id}", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "voice.dictation", "httpMethod": "POST", "path": "/api/voice/dictation?sample_rate_hz={sample_rate_hz}", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "voice.end_call", "httpMethod": "POST", "path": "/api/voice/end-call", "service": "daemon", "noiseOnly": false, "streamMode": null}
+{"method": "voice.mic_status", "httpMethod": "POST", "path": "/api/voice/mic-status", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "voice.onboarding.reset", "httpMethod": "POST", "path": "/api/voice/onboarding/reset", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "voice.pipeline_profiles", "httpMethod": "GET", "path": "/api/voice/pipeline-profiles", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "voice.s2s_prompts", "httpMethod": "GET", "path": "/api/voice/s2s-prompts", "service": "daemon", "noiseOnly": false, "streamMode": null}
@@ -420,7 +441,12 @@
 {"method": "voice.start_call", "httpMethod": "POST", "path": "/api/voice/start-call", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "voice.user_speech_started", "httpMethod": "POST", "path": "/api/voice/user-speech-started", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "wallet.checkout_info", "httpMethod": "GET", "path": "/wallet/checkout-info", "service": "daemon", "noiseOnly": false, "streamMode": null}
+{"method": "wallet.default_shipping_address.get", "httpMethod": "GET", "path": "/api/wallet/default_shipping_address", "service": "daemon", "noiseOnly": true, "streamMode": null}
 {"method": "wallet.get", "httpMethod": "GET", "path": "/wallet", "service": "daemon", "noiseOnly": false, "streamMode": null}
+{"method": "wallet.payment_verification.callback", "httpMethod": "POST", "path": "/wallet/payment-verification/callback", "service": "daemon", "noiseOnly": false, "streamMode": null}
+{"method": "wallet.payment_verification.start", "httpMethod": "POST", "path": "/wallet/payment-verification/start", "service": "daemon", "noiseOnly": false, "streamMode": null}
+{"method": "wallet.preference.get", "httpMethod": "GET", "path": "/wallet/preference", "service": "daemon", "noiseOnly": false, "streamMode": null}
+{"method": "wallet.preference.set", "httpMethod": "POST", "path": "/wallet/preference", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "wallet.set", "httpMethod": "POST", "path": "/wallet", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "whatsapp.install", "httpMethod": "POST", "path": "/whatsapp/install", "service": "daemon", "noiseOnly": false, "streamMode": null}
 {"method": "whatsapp.login", "httpMethod": "POST", "path": "/whatsapp/login", "service": "daemon", "noiseOnly": false, "streamMode": null}

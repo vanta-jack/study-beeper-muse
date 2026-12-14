@@ -13,7 +13,7 @@ TOKEN = re.compile(rb"syt_[A-Za-z0-9_]{20,}")
 
 def candidates(profile):
     files = glob.glob(os.path.join(profile, "Local Storage", "leveldb", "*")) + \
-        glob.glob(os.path.join(profile, "account.db*"))
+        glob.glob(os.path.join(profile, "account.db*")) + glob.glob(os.path.join(profile, "index.db*"))
     seen = []
     for f in files:
         try:
@@ -35,10 +35,16 @@ def valid(token):
         return False
 
 
+def default_profile():
+    if sys.platform == "darwin":
+        return os.path.expanduser("~/Library/Application Support/BeeperTexts")
+    return os.path.expanduser("~/.config/BeeperTexts")
+
+
 def main():
     cfg = load_env()
     ap = argparse.ArgumentParser()
-    ap.add_argument("--profile", default=os.path.expanduser("~/.config/BeeperTexts"))
+    ap.add_argument("--profile", default=default_profile())
     a = ap.parse_args()
     toks = candidates(a.profile)
     good = next((t for t in toks if valid(t)), None)

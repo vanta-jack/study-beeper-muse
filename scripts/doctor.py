@@ -64,8 +64,10 @@ def main():
         line(False, "cookie export", f"none at {ck_path}", signin)
 
     tok = path_of(CFG, "BEEPER_TOKEN_FILE")
-    beeper_fix = (f"HUMAN relay the Beeper login code sent to {CFG.get('BEEPER_EMAIL') or 'BEEPER_EMAIL'} while the agent "
-                  "signs in to Beeper Desktop; then AGENT python scripts/capture/beeper_token.py  (optional)")
+    beeper_fix = (f"HUMAN relay the Beeper login code sent to {CFG.get('BEEPER_EMAIL') or 'BEEPER_EMAIL'} "
+                  "(and the Beeper Recovery Key if prompted — enter directly or via a secure prompt, never in chat) "
+                  "while signing in to Beeper Desktop (if already on Connect Chat Accounts with a 401 token, log out "
+                  "and sign back in); then AGENT python scripts/capture/beeper_token.py  (optional)")
     if os.path.exists(tok):
         try:
             req = urllib.request.Request("https://matrix.beeper.com/_matrix/client/v3/account/whoami",

@@ -1,0 +1,37 @@
+{
+ "checks": {
+  "chunks": {
+   "status": "ok",
+   "detail": "204 chunks (0 new hashes vs js-chunk-urls.txt)"
+  },
+  "routes": {
+   "status": "ok",
+   "detail": "457 routes (baseline table 457)"
+  },
+  "protos": {
+   "status": "ok",
+   "detail": "5/5 tracked descriptors found, 0 untracked in bundle"
+  },
+  "probes": {
+   "status": "ok",
+   "detail": "8/8 baseline strings present"
+  },
+  "beeper": {
+   "status": "ok",
+   "detail": "flows=['cookies', 'email', 'native_session', 'renewable_session']"
+  }
+ },
+ "drift": [],
+ "chunk_urls": {
+  "added": 0,
+  "removed": 0,
+  "total": 204
+ },
+ "protos_not_tracked": [],
+ "recommendation": "none",
+ "baseline_captured": "2026-12-14",
+ "accounts": {
+  "muse_email": "<redacted>",
+  "beeper_email": "<redacted>"
+ }
+}

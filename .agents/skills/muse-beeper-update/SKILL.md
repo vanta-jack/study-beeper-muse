@@ -29,10 +29,16 @@ them. Use only accounts the human owns or controls.
 0. `bash scripts/setup/bootstrap_vm.sh` on a fresh VM, then `python scripts/doctor.py` and resolve
    every line it prints (HUMAN lines need the person: OTPs and sign-ins).
 1. Sign in to muse.ai as `MUSE_EMAIL` in the Chrome at `CHROME_CDP` and open a chat so the
-   post-login bundle loads. Optionally start `scripts/capture/cdplog.py <cdp> .drift/raw.jsonl --reload`
-   **before** signing in to record the HTTP side.
+   post-login bundle loads. (If switching away from a remembered Muse account shows "Your login
+   session expired", reload muse.ai first.) Optionally start
+   `scripts/capture/cdplog.py <cdp> .drift/raw.jsonl --reload` **before** signing in to record the
+   HTTP side.
 2. Optional, for the Beeper check: `python scripts/capture/beeper_token.py` while Beeper Desktop is
-   signed in as `BEEPER_EMAIL`.
+   signed in as `BEEPER_EMAIL`. If the saved token returns 401 even though Beeper Desktop shows
+   "Connect Chat Accounts", log out and sign back in (human relays the Beeper code, plus the
+   Beeper Recovery Key directly or via a secure prompt if asked — never in chat). Connecting a new
+   Muse account inside Beeper triggers a second Muse 6-digit OTP and may require disconnecting an
+   old Muse connection in Beeper Account Settings first (free tier allows one account per platform).
 3. Run:
    ```bash
    python .agents/skills/muse-beeper-update/scripts/discover.py --report .drift/report.json
@@ -128,15 +134,18 @@ and delete anything the change made obsolete. No dead paths or shims for the old
 When the drift is real and understood, and the human has confirmed the plan:
 
 1. Update the client (`client/`) and `proto/` (regenerate with `extract_protos.py` into `proto/`).
-2. Update `docs/2026-12-03-study/protocol-baseline.json` and `rpc-routes.jsonl`, and set `captured`
-   to today's date. If the study moves on, start a new dated folder (`docs/YYYY-MM-DD-study/`,
-   `traces/YYYY-MM-DD-study/`) rather than rewriting history, and point the skills at it.
-3. Update `muse-beeper-verify` (its stages and `SKILL.md`) so it tests the new workflow.
+2. Update `docs/2026-12-03-study/protocol-baseline.json`, `rpc-routes.jsonl`, and
+   `scripts/analysis/js-chunk-urls.txt`, and set `captured` to today's date. Save redacted
+   verify/update reports under `traces/<study>/runs/<YYYY-MM-DD>/`. If the study moves on, start a
+   new dated folder (`docs/YYYY-MM-DD-study/`, `traces/YYYY-MM-DD-study/`) rather than rewriting
+   history, and point the skills at it.
+3. Update `muse-beeper-verify` (its stages and `SKILL.md`) so it tests the new workflow. If any
+   skill changed, update the Skill Registry table in `AGENTS.md`.
 4. Add or adjust offline tests in `tests/` for any new framing or handshake logic.
 5. Run `python -m unittest discover tests`, then `muse-beeper-verify` live. Only call the update
    done when verify passes against production.
-6. Write what changed in `docs/<study>/protocol-findings.md`, keeping reported, implemented and
-   verified behavior separate.
+6. Write what changed in `docs/<study>/protocol-findings.md` (and `universal-spec.md` if core RPC
+   or event schemas moved), keeping reported, implemented and verified behavior separate.
 7. Update `WORKING-THEORY.md` (claims, confidence, falsifiers) and bump its `last-update` and `commit`.
 
 If drift cannot be resolved (e.g. a new attestation or proof step the client cannot satisfy),

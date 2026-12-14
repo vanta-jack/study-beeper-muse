@@ -27,15 +27,31 @@ def load_discover():
 
 
 class SkillFormat(unittest.TestCase):
+    def _check_skill(self, directory, name, require_openai_yaml=True):
+        fm = frontmatter(os.path.join(directory, "SKILL.md"))
+        self.assertEqual(fm["name"], name)
+        self.assertRegex(fm["name"], r"^[a-z0-9]+(-[a-z0-9]+)*$")
+        self.assertTrue(0 < len(fm["description"]) <= 1024)
+        self.assertLessEqual(len(fm.get("compatibility", "")), 500)
+        if require_openai_yaml:
+            self.assertTrue(os.path.exists(os.path.join(directory, "agents", "openai.yaml")))
+
     def test_skills_follow_agent_skills_spec(self):
-        for name in ("muse-beeper-verify", "muse-beeper-update"):
-            d = os.path.join(SKILLS, name)
-            fm = frontmatter(os.path.join(d, "SKILL.md"))
-            self.assertEqual(fm["name"], name)
-            self.assertRegex(fm["name"], r"^[a-z0-9]+(-[a-z0-9]+)*$")
-            self.assertTrue(0 < len(fm["description"]) <= 1024)
-            self.assertLessEqual(len(fm.get("compatibility", "")), 500)
-            self.assertTrue(os.path.exists(os.path.join(d, "agents", "openai.yaml")))
+        for name in ("muse-beeper-verify", "muse-beeper-update", "updating-skills", "vendor-porting-guide"):
+            self._check_skill(os.path.join(SKILLS, name), name, require_openai_yaml=True)
+
+    def test_devin_vendor_skills_follow_spec(self):
+        devin_skills = os.path.join(ROOT, ".devin", "skills")
+        for name in ("muse-beeper-verify", "muse-beeper-update", "updating-skills"):
+            self._check_skill(os.path.join(devin_skills, name), name, require_openai_yaml=False)
+
+    def test_agents_md_skill_registry_lists_vendors(self):
+        text = open(os.path.join(ROOT, "AGENTS.md")).read()
+        self.assertIn("updating-skills", text)
+        self.assertIn("vendor-porting-guide", text)
+        self.assertIn("## Skill Registry", text)
+        self.assertIn("| `.agents/` |", text)
+        self.assertIn("| `.devin/` |", text)
 
 
 class EnvConfig(unittest.TestCase):
