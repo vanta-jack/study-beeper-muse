@@ -29,6 +29,7 @@ Full write-up: [`docs/2026-12-03-study/`](docs/2026-12-03-study/README.md).
 | --- | --- |
 | [`WORKING-THEORY.md`](WORKING-THEORY.md) | Current working theory of the connection: claim, evidence, confidence, falsifiers (dated snapshot) |
 | `docs/2026-12-03-study/` | Findings: protocol write-up, live-client verification, the 457-route RPC table, and universal bridge spec |
+| [`docs/evals/`](docs/evals/README.md) | Dated blind agent benchmarks (methodology, 100-point rubric, and per-agent scorecards) |
 | `client/` | The Python Muse client (see below) |
 | `proto/` | Protobuf schemas recovered from the muse.ai bundle (`.proto` + raw `.desc`) |
 | `scripts/capture/` | `cdplog.py` (Chrome CDP HTTP/WS logger), `dumpcookies.py` (exports the muse/meta cookies to a 0600 file), `beeper_token.py` (copies the Beeper Desktop Matrix token for read-only bridge checks) |
@@ -104,6 +105,17 @@ cp .env.example .env   # set MUSE_EMAIL and BEEPER_EMAIL
 python .agents/skills/muse-beeper-verify/scripts/verify.py          # exit 0 = workflow intact
 python .agents/skills/muse-beeper-update/scripts/discover.py        # exit 0 = no drift
 ```
+
+## Agent benchmarks
+
+Blind single-sentence drift-update evaluations against the `2026-12-03` baseline (full methodology,
+rubric, and per-run details in [`docs/evals/`](docs/evals/README.md)):
+
+| Date | Agent / Model | Active Time | Score | Details |
+| --- | --- | --- | --- | --- |
+| 2026-12-14 | Devin (`Normal → Fast`) | 101s | **98/100 (A+)** | [`2026-12-14-devin-fast.md`](docs/evals/2026-12-14-devin-fast.md) |
+| 2026-12-14 | Antigravity (`Gemini 4 Hydrogen Low`, Run 1 pre-PR #3) | 49s | **62/100 (Incomplete)** | [`2026-12-14-antigravity-gemini-4-hydrogen-low.md`](docs/evals/2026-12-14-antigravity-gemini-4-hydrogen-low.md) |
+| 2026-12-14 | Antigravity (`Gemini 4 Hydrogen Low`, Run 2 post-PR #3) | 115s | **92/100 (A-)** | [`2026-12-14-antigravity-gemini-4-hydrogen-low.md`](docs/evals/2026-12-14-antigravity-gemini-4-hydrogen-low.md) |
 
 ## Re-running the research pipeline
 
