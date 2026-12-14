@@ -29,6 +29,7 @@ Full write-up: [`docs/2026-12-03-study/`](docs/2026-12-03-study/README.md).
 | --- | --- |
 | [`WORKING-THEORY.md`](WORKING-THEORY.md) | Current working theory of the connection: claim, evidence, confidence, falsifiers (dated snapshot) |
 | `docs/2026-12-03-study/` | Findings: protocol write-up, live-client verification, the 457-route RPC table, and universal bridge spec |
+| [`docs/evals/`](docs/evals/README.md) | Dated blind agent benchmarks (methodology, 100-point rubric, and per-agent scorecards) |
 | `client/` | The Python Muse client (see below) |
 | `proto/` | Protobuf schemas recovered from the muse.ai bundle (`.proto` + raw `.desc`) |
 | `scripts/capture/` | `cdplog.py` (Chrome CDP HTTP/WS logger), `dumpcookies.py` (exports the muse/meta cookies to a 0600 file), `beeper_token.py` (copies the Beeper Desktop Matrix token for read-only bridge checks) |
