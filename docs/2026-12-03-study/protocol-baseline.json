@@ -1,6 +1,6 @@
 {
   "_comment": "Protocol invariants the Muse client depends on. muse-beeper-verify asserts these still hold; muse-beeper-update re-derives them from a fresh muse.ai bundle and reports drift. Update together with docs/2026-12-03-study/protocol-findings.md.",
-  "captured": "2026-12-03",
+  "captured": "2026-12-14",
   "http": {
     "base": "https://muse.ai",
     "auth_check": "/api/auth/check",

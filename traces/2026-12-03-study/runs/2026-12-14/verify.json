@@ -1,0 +1,76 @@
+{
+ "baseline_captured": "2026-12-03",
+ "accounts": {
+  "muse_email": "<redacted>",
+  "beeper_email": "<redacted>"
+ },
+ "ran_at": "2026-12-14T10:03:03Z",
+ "passed": true,
+ "stages": [
+  {
+   "stage": "offline.unittests",
+   "status": "pass",
+   "detail": "OK"
+  },
+  {
+   "stage": "offline.framing_constants",
+   "status": "pass",
+   "detail": "max_chunk=65489"
+  },
+  {
+   "stage": "offline.client_matches_baseline",
+   "status": "pass",
+   "detail": "gateway URL, app id/version, base URL"
+  },
+  {
+   "stage": "offline.noise_protocol",
+   "status": "pass",
+   "detail": "Noise_XX_25519_AESGCM_SHA256"
+  },
+  {
+   "stage": "live.cookies",
+   "status": "pass",
+   "detail": "hatch_sess present=True"
+  },
+  {
+   "stage": "live.auth_check",
+   "status": "pass",
+   "detail": "status=200 outcome=validated"
+  },
+  {
+   "stage": "live.discover_vm",
+   "status": "pass",
+   "detail": "vmId/vmName/gatewayUrl found"
+  },
+  {
+   "stage": "live.vm_wake",
+   "status": "pass",
+   "detail": "status=200 result=wake_requested"
+  },
+  {
+   "stage": "live.gateway_token",
+   "status": "pass",
+   "detail": "token=931B notary=yes"
+  },
+  {
+   "stage": "live.noise_handshake",
+   "status": "pass",
+   "detail": "msg1/msg2/msg3/split"
+  },
+  {
+   "stage": "live.msg2_payload",
+   "status": "pass",
+   "detail": "kind=standard"
+  },
+  {
+   "stage": "live.session_list",
+   "status": "pass",
+   "detail": "status=200 sessions=1 main=1 side=0"
+  },
+  {
+   "stage": "beeper.login_flows",
+   "status": "pass",
+   "detail": "flows=['cookies', 'email', 'native_session', 'renewable_session']"
+  }
+ ]
+}

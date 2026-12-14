@@ -13,7 +13,7 @@ TOKEN = re.compile(rb"syt_[A-Za-z0-9_]{20,}")
 
 def candidates(profile):
     files = glob.glob(os.path.join(profile, "Local Storage", "leveldb", "*")) + \
-        glob.glob(os.path.join(profile, "account.db*"))
+        glob.glob(os.path.join(profile, "account.db*")) + glob.glob(os.path.join(profile, "index.db*"))
     seen = []
     for f in files:
         try:

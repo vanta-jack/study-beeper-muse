@@ -1,5 +1,5 @@
 ---
-last-update: 2026-12-03
+last-update: 2026-12-14
 commit: 9071c47
 ---
 
@@ -59,7 +59,7 @@ OTP / pasted cookies / frl_access_token
 ```
 
 The load-bearing idea: **the gateway is a transport, not an API.** `hatch.metaaivm.com` moves
-ciphertext to one VM. The actual API — 431 recovered routes, `/chat/stream`, `/session/start`,
+ciphertext to one VM. The actual API — 457 recovered routes (431 on 2026-12-03), `/chat/stream`, `/session/start`,
 `/approvals` — lives *inside* the Noise channel and is addressed like HTTP. That is why a proxy or
 packet capture yields nothing, and why any reimplementation has to rebuild the whole stack rather
 than call endpoints.
@@ -79,9 +79,9 @@ Corollaries worth holding onto:
 | Claim | Confidence | Basis |
 | --- | --- | --- |
 | Beeper holds muse.ai web session credentials | high | Bridge login flows name the exact cookies |
-| The full HTTP → wake → token → Noise → protobuf chain is the real transport | high | Our own client runs it live and reads `/api/session/list` |
+| The full HTTP → wake → token → Noise → protobuf chain is the real transport | high | Our own client runs it live and reads `/api/session/list`; unchanged across 2026-12-03 and 2026-12-14 on two accounts |
 | Beeper's connector reimplements that same chain | medium | Inference: it is the only path those credentials open; Beeper's server traffic is not observable |
-| The route table and message schemas are complete | medium | Recovered from the shipped bundle, only `session.list` exercised live |
+| The route table and message schemas are complete | medium | Recovered from the shipped bundle, only `session.list` exercised live; the table grew by 26 routes in 11 days, so treat it as a moving snapshot |
 | Beeper verifies SEV-SNP attestation | unknown | The web client does; our client does not; Beeper's behavior is unobservable |
 
 ## What would falsify this
@@ -101,7 +101,8 @@ Corollaries worth holding onto:
 - **Send and streaming are unexercised.** `/chat/stream` and the session mutations are recovered
   from the bundle, not run.
 - **Token renewal** from `frl_access_token` is described by the login flow, not observed.
-- The conclusions rest on one Muse account, one Beeper account pair, and one capture day.
+- The conclusions rest on two Muse accounts, one Beeper account pair, and two capture days
+  (2026-12-03, 2026-12-14). The 2026-12-14 run found only additive route drift.
 
 ## Keeping this honest
 

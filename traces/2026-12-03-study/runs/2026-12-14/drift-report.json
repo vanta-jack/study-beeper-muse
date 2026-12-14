@@ -1,0 +1,220 @@
+{
+ "checks": {
+  "chunks": {
+   "status": "ok",
+   "detail": "204 chunks (171 new hashes vs js-chunk-urls.txt)"
+  },
+  "routes": {
+   "status": "ok",
+   "detail": "457 routes (baseline table 431)"
+  },
+  "protos": {
+   "status": "ok",
+   "detail": "5/5 tracked descriptors found, 0 untracked in bundle"
+  },
+  "probes": {
+   "status": "ok",
+   "detail": "8/8 baseline strings present"
+  },
+  "beeper": {
+   "status": "skip",
+   "detail": "token rejected (HTTP 401)"
+  }
+ },
+ "drift": [
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "appointments.details",
+   "path": "/api/appointments/details"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "appointments.events",
+   "path": "/api/appointments/events"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "appointments.results",
+   "path": "/api/appointments/results"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "browser_task.takeover_attempt",
+   "path": "/api/browser-task/{task_id}/takeover-attempt"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "connectors.webhook_registration",
+   "path": "/connectors/{id}/webhooks/registration"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "experiences.availability",
+   "path": "/api/experiences/availability"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "meetings.ask",
+   "path": "/api/meetings/{chat_id}/ask"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "meetings.leave",
+   "path": "/api/meetings/{chat_id}/leave"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "meetings.post",
+   "path": "/api/meetings/{chat_id}/post"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "meetings.transcript",
+   "path": "/api/meetings/{chat_id}/transcript"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "meetings.wrap_up",
+   "path": "/api/meetings/{chat_id}/wrap_up"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "muse_games.cover",
+   "path": "/api/game/platform/games/{name}/cover?token={token}"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "muse_games.host_link.poll",
+   "path": "/api/game/platform/host?client={client}&token={token}&wait={wait}"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "muse_games.host_link.send",
+   "path": "/api/game/platform/host?client={client}&token={token}"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "muse_games.host_status",
+   "path": "/api/game/host/status"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "muse_games.invite_state",
+   "path": "/api/game/invites/{share_id}/state"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "muse_games.playing",
+   "path": "/api/games/{slug}/playing"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "peers.activity.ignore",
+   "path": "/peers/activity/{activity_id}/ignore"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "peers.connections.share",
+   "path": "/peers/connections/{connection_id}/share"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "sharing.seal",
+   "path": "/api/sharing/seal"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "voice.mic_status",
+   "path": "/api/voice/mic-status"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "wallet.default_shipping_address.get",
+   "path": "/api/wallet/default_shipping_address"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "wallet.payment_verification.callback",
+   "path": "/wallet/payment-verification/callback"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "wallet.payment_verification.start",
+   "path": "/wallet/payment-verification/start"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "wallet.preference.get",
+   "path": "/wallet/preference"
+  },
+  {
+   "area": "routes",
+   "what": "added",
+   "severity": "additive",
+   "method": "wallet.preference.set",
+   "path": "/wallet/preference"
+  }
+ ],
+ "chunk_urls": {
+  "added": 171,
+  "removed": 221,
+  "total": 204
+ },
+ "protos_not_tracked": [],
+ "recommendation": "record",
+ "baseline_captured": "2026-12-03",
+ "accounts": {
+  "muse_email": "<redacted>",
+  "beeper_email": "<redacted>"
+ }
+}

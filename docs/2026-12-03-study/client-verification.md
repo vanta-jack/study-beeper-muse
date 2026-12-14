@@ -24,6 +24,16 @@ Notes:
 - The VM presented a "standard" msg2 payload (no RV challenge), so msg3 carries no credentials.
 - The client does **not** verify the SEV-SNP attestation in msg2. The web client does.
 
+## Re-verified live (2026-12-14, second user-owned test account)
+
+`muse-beeper-verify` passed every stage against production on a different Muse account, with no
+code changes: auth check 200 `validated`, VM wake `wake_requested`, gateway token + notary token,
+Noise XX msg1/msg2/msg3/split with a standard msg2 (no RV challenge), and `GET /api/session/list`
+200 with 1 session (1 main, 0 side chats — a new account). The optional `beeper.login_flows` stage
+also passed: the bridge still offers `cookies`, `email`, `native_session`, `renewable_session`.
+Sanitized capture: `traces/2026-12-03-study/muse/muse-web-session-2026-12-14.sanitized.jsonl`;
+run reports: `traces/2026-12-03-study/runs/2026-12-14/`.
+
 ## Not implemented / not verified
 
 - RV challenge path (msg2 field 2 = unprovisioned/provisioned): needs the notary token and the

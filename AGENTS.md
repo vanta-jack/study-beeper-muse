@@ -38,6 +38,7 @@ Only a human can provide these. Ask for them; never work around them.
 | `MUSE_EMAIL`, `BEEPER_EMAIL` | first run | Accounts the human owns or controls; write them into `.env` |
 | Muse 6-digit OTP | cookie export missing or expired | Agent enters the email at muse.ai in the CDP Chrome; human relays the code |
 | Beeper login code | optional Beeper bridge checks | Agent signs in to Beeper Desktop; human relays the code; then `scripts/capture/beeper_token.py` |
+| Beeper Recovery Key | Beeper Desktop asks for it after the login code | Human supplies it through a secret input, never in chat; agent types it into Beeper and does not persist it |
 | Confirm patch or rebuild | after every `muse-beeper-update` discovery that finds drift | Agent presents the drift report and a proposed plan, then waits for an explicit yes; nothing in the repo changes before it |
 | A decision | a new attestation/proof step appears, or drift can't be explained | Stop and report; do not weaken checks |
 

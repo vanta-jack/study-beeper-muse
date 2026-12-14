@@ -140,3 +140,42 @@ recovered from base64 `FileDescriptorProto`s embedded in the bundle:
   VM id/name/gatewayUrl come from the `muse.ai/` SSR payload.
 
 See `docs/client-verification.md` for the live run of `client/list_sessions.py`.
+
+## Update 2026-12-14: additive route drift
+
+`muse-beeper-update` against the muse.ai bundle of 2026-12-14 found 457 routes (431 on 2026-12-03):
+26 added, none removed or changed. Noise name, gateway path, cookie names, framing limits and
+all 5 tracked descriptors are unchanged (recommendation `record`). The new routes are recovered from
+the bundle only; none were called.
+
+| method | verb path | service |
+|---|---|---|
+| appointments.details | GET /api/appointments/details | daemon |
+| appointments.events | POST /api/appointments/events | daemon |
+| appointments.results | GET /api/appointments/results | daemon |
+| browser_task.takeover_attempt | POST /api/browser-task/{task_id}/takeover-attempt | daemon |
+| connectors.webhook_registration | GET /connectors/{id}/webhooks/registration | daemon |
+| experiences.availability | GET /api/experiences/availability | daemon |
+| meetings.ask | POST /api/meetings/{chat_id}/ask | daemon |
+| meetings.leave | POST /api/meetings/{chat_id}/leave | daemon |
+| meetings.post | POST /api/meetings/{chat_id}/post | daemon |
+| meetings.transcript | GET /api/meetings/{chat_id}/transcript | daemon |
+| meetings.wrap_up | POST /api/meetings/{chat_id}/wrap_up | daemon |
+| muse_games.cover | GET /api/game/platform/games/{name}/cover?token={token} | daemon |
+| muse_games.host_link.poll | GET /api/game/platform/host?client={client}&token={token}&wait={wait} | daemon |
+| muse_games.host_link.send | POST /api/game/platform/host?client={client}&token={token} | daemon |
+| muse_games.host_status | GET /api/game/host/status | daemon |
+| muse_games.invite_state | GET /api/game/invites/{share_id}/state | daemon |
+| muse_games.playing | GET /api/games/{slug}/playing | daemon |
+| peers.activity.ignore | POST /peers/activity/{activity_id}/ignore | daemon |
+| peers.connections.share | POST /peers/connections/{connection_id}/share | daemon |
+| sharing.seal | POST /api/sharing/seal | daemon |
+| voice.mic_status | POST /api/voice/mic-status | daemon |
+| wallet.default_shipping_address.get | GET /api/wallet/default_shipping_address | daemon |
+| wallet.payment_verification.callback | POST /wallet/payment-verification/callback | daemon |
+| wallet.payment_verification.start | POST /wallet/payment-verification/start | daemon |
+| wallet.preference.get | GET /wallet/preference | daemon |
+| wallet.preference.set | POST /wallet/preference | daemon |
+
+Reading (inference): new product surface — meetings, appointments, wallet/payment verification,
+games, peer sharing — none of which touches the transport or the chat/session routes a bridge uses.
