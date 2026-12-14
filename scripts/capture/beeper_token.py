@@ -35,10 +35,16 @@ def valid(token):
         return False
 
 
+def default_profile():
+    if sys.platform == "darwin":
+        return os.path.expanduser("~/Library/Application Support/BeeperTexts")
+    return os.path.expanduser("~/.config/BeeperTexts")
+
+
 def main():
     cfg = load_env()
     ap = argparse.ArgumentParser()
-    ap.add_argument("--profile", default=os.path.expanduser("~/.config/BeeperTexts"))
+    ap.add_argument("--profile", default=default_profile())
     a = ap.parse_args()
     toks = candidates(a.profile)
     good = next((t for t in toks if valid(t)), None)

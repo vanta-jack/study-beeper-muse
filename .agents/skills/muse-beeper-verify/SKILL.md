@@ -34,7 +34,12 @@ Defaults come from the repo-root `.env` (copy `.env.example`). Never put secrets
    what it lists; HUMAN lines (OTPs, sign-ins) need the person.
 2. Make sure a cookie export exists and is fresh. If `live.cookies` or `live.auth_check` fails,
    sign in to muse.ai as `MUSE_EMAIL` in a Chrome with CDP on `CHROME_CDP` (the human relays the
-   6-digit OTP), then run `python scripts/capture/dumpcookies.py`.
+   6-digit OTP; if switching away from a remembered account shows "Your login session expired",
+   reload muse.ai first), then run `python scripts/capture/dumpcookies.py`.
+   For the optional Beeper check: if `beeper_token.py` reports a 401 token even though Beeper
+   Desktop shows "Connect Chat Accounts", log out of Beeper Desktop and sign back in as
+   `BEEPER_EMAIL` (human relays the login code, and enters the Beeper Recovery Key directly or via
+   a secure prompt if asked — never in chat), then re-run `beeper_token.py`.
 3. Run the suite:
    ```bash
    python .agents/skills/muse-beeper-verify/scripts/verify.py --report .drift/verify.json

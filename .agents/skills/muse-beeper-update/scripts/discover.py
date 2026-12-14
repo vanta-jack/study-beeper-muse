@@ -173,9 +173,9 @@ def step_probes(chunks):
     h, g, n = BASELINE["http"], BASELINE["gateway"], BASELINE["noise"]
     probes = {
         "noise.protocol": n["protocol"], "http.auth_check": h["auth_check"], "http.vm_wake": h["vm_wake"],
-        "http.gateway_token": h["gateway_token"], "http.session_cookie": h["session_cookie"],
-        "gateway.path": urllib.parse.urlparse(g["ws"]).path, "gateway.app_id": g["app_id"],
-        "framing.max_chunk": str(BASELINE["framing"]["max_chunk"]),
+        "http.gateway_token": h["gateway_token"], "http.session_bootstrap": h["session_bootstrap"],
+        "http.session_cookie": h["session_cookie"], "gateway.path": urllib.parse.urlparse(g["ws"]).path,
+        "gateway.app_id": g["app_id"], "framing.max_chunk": str(BASELINE["framing"]["max_chunk"]),
     }
     missing = [k for k, v in probes.items() if v not in blob]
     for k in missing:
@@ -212,7 +212,16 @@ def step_beeper(token_file):
         drift("beeper", "login flow removed", flow=fid)
     for fid in sorted(new.keys() - set(b["login_flows"])):
         drift("beeper", "login flow added", flow=fid, name=new[fid].get("name"))
-    check("beeper", "ok", f"flows={sorted(new)}")
+    ver = None
+    try:
+        who = get("https://api.beeper.com/whoami")
+        ver = who.get("user", {}).get("bridges", {}).get(b["bridge"], {}).get("version")
+        if ver:
+            report["beeper_bridge_version"] = ver
+    except Exception:
+        pass
+    detail = f"flows={sorted(new)}" + (f" version={ver.split()[1]}" if ver and len(ver.split()) > 1 else "")
+    check("beeper", "ok", detail)
 
 
 def main():

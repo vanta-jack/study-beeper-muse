@@ -77,13 +77,18 @@ GET /api/session/list -> 200 (application/json, 797B)
 
 ## Agent skills
 
-Two skills under `.agents/skills/`, in the open [Agent Skills](https://agentskills.io/specification)
-format (`SKILL.md` + `scripts/`, with `agents/openai.yaml` UI metadata). Any agent with a VM can run them.
+The canonical, vendor-agnostic playbooks live under `.agents/skills/` in the open
+[Agent Skills](https://agentskills.io/specification) format (`SKILL.md` + `scripts/`, with
+`agents/openai.yaml` UI metadata). Any agent with a VM can run them. Optional vendor-native layers
+(currently `.devin/skills/`) are initialized from `.agents/skills/` when vendor-specific tools give
+more consistent outcomes, and proven improvements are upstreamed back to `.agents/skills/` after
+human greenlight.
 
 | Skill | Question it answers | Entry point |
 | --- | --- | --- |
 | `muse-beeper-verify` | Does the documented workflow still work, assuming the protocol is unchanged? Pass/fail per stage: cookies → auth → VM wake → gateway token → Noise handshake → framing → session list, plus Beeper's bridge login flows | `scripts/verify.py` |
 | `muse-beeper-update` | Did Muse or Beeper change? Re-derives routes, protobuf descriptors and protocol invariants from a fresh bundle, diffs them against `docs/2026-12-03-study/protocol-baseline.json`, and guides updating the client and the verify workflow | `scripts/discover.py` |
+| `vendor-porting-guide` | How should a vendor stay on `.agents/skills/` vs. initialize `.<vendor>/skills/`, upstream proven changes, and maintain the `AGENTS.md` Skill Registry? | `SKILL.md` |
 
 On a fresh VM, start with `bash scripts/setup/bootstrap_vm.sh` and `python scripts/doctor.py`;
 [`AGENTS.md`](AGENTS.md) lists what an agent can do alone and what needs the human (OTPs, sign-ins).

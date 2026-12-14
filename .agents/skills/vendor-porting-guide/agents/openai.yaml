@@ -1,0 +1,6 @@
+interface:
+  display_name: "Vendor skill porting guide"
+  short_description: "How to stay on .agents/skills/ or fork, sync, and upstream a vendor-native .<vendor>/skills/ layer."
+  default_prompt: "Use $vendor-porting-guide to initialize or sync a vendor-specific skill folder from .agents/skills/ and update the Skill Registry in AGENTS.md."
+policy:
+  allow_implicit_invocation: false

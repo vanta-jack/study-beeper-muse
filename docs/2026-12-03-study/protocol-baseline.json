@@ -6,6 +6,7 @@
     "auth_check": "/api/auth/check",
     "vm_wake": "/api/hatch/vm/wake",
     "gateway_token": "/api/hatch/token",
+    "session_bootstrap": "/hatch/session/bootstrap/",
     "session_cookie": "hatch_sess",
     "optional_cookies": ["hatch_gw", "hatch_vml"],
     "renewable_token_field": "frl_access_token"
@@ -34,7 +35,13 @@
     "sessions.get": {"httpMethod": "GET", "path": "/api/session/list/{id}", "service": "daemon"},
     "chat.stream": {"httpMethod": "POST", "path": "/chat/stream", "service": "daemon"},
     "chat.subscribe": {"httpMethod": "POST", "path": "/chat/subscribe", "service": "daemon"},
-    "chat.stream_events": {"httpMethod": "POST", "path": "/chat/stream-events", "service": "daemon"}
+    "chat.stream_events": {"httpMethod": "POST", "path": "/chat/stream-events", "service": "daemon"},
+    "chat.cancel": {"httpMethod": "POST", "path": "/chat/cancel", "service": "daemon"},
+    "session.start": {"httpMethod": "POST", "path": "/session/start", "service": "daemon"},
+    "session.delete": {"httpMethod": "POST", "path": "/session/delete", "service": "daemon"},
+    "egress.approvals": {"httpMethod": "GET", "path": "/approvals", "service": "sentinel"},
+    "egress.approval.decide": {"httpMethod": "POST", "path": "/approvals/{approval_id}/decide", "service": "sentinel"},
+    "identity.subscribe": {"httpMethod": "POST", "path": "/identity/subscribe", "service": "daemon"}
   },
   "session_list_response": {
     "envelope": ["ok", "result"],
